@@ -515,7 +515,7 @@ function solve(A, b) {
 const TEMAS = [];
 TEMAS.push({
   n: 1, slug: 'tema-1', titulo: 'Fundamentos del Machine Learning', corto: 'Fundamentos',
-  diap: 'Diapositivas 2 a 53', min: 70,
+  min: 70,
   intro: 'Qué es aprender para una computadora, cómo se describen los datos, cómo se entrena un modelo y cómo se mide si funciona.',
   pasos: [
     {
@@ -537,13 +537,13 @@ TEMAS.push({
       b: `<p>Imagina que debes detectar spam escribiendo reglas a mano. Si el correo dice "gratis", "4U" o "tarjeta de crédito", es spam. Pruebas, fallas, analizas el error y agregas otra regla. El resultado es una lista larga y compleja, difícil de mantener.</p>
 <p>Con el enfoque ML le das al algoritmo muchos correos etiquetados y él solo descubre qué palabras delatan al spam. Si los spammers cambian de truco, vuelves a entrenar con datos nuevos y listo.</p>`,
       sim: 'enfoques',
-      check: { q: '¿Cuál es el problema principal del enfoque tradicional según las diapositivas?', o: ['Necesita GPUs muy caras', 'Termina en una larga lista de reglas difícil de mantener', 'No se puede evaluar', 'Solo funciona con imágenes'], a: 1, e: 'Las diapositivas dicen que el problema no es trivial, que el programa se vuelve una larga y compleja lista de reglas y que esa lista es difícil de mantener.' }
+      check: { q: '¿Cuál es el problema principal del enfoque tradicional?', o: ['Necesita GPUs muy caras', 'Termina en una larga lista de reglas difícil de mantener', 'No se puede evaluar', 'Solo funciona con imágenes'], a: 1, e: 'Como el problema no es trivial, el programa se vuelve una larga y compleja lista de reglas, y esa lista es difícil de mantener.' }
     },
     {
       h: 'Instancias y descriptores',
       b: `<p>Una {{instancia}} es un ejemplo individual con características que lo diferencian de otros. Puede ser una imagen, un audio, un texto o una medición.</p>
 <p>Los algoritmos no entienden "perro chocolate de 45 cm". Necesitan números ordenados siempre igual. Eso es un {{descriptor}}, un arreglo donde cada dimensión describe el mismo atributo para todas las instancias. Si la dimensión 1 es la altura, lo es para el perro, el gato y el loro.</p>
-<p>Sigue los pasos con los animales de la diapositiva.</p>`,
+<p>Sigue los pasos con este ejemplo de animales.</p>`,
       sim: 'descriptor',
       after: `<p>Un descriptor puede ser de cuatro tipos.</p>
 <ul class="tipos4">
@@ -553,18 +553,18 @@ TEMAS.push({
 <li><b>Semántico.</b> Cada dimensión es un concepto con una probabilidad, por ejemplo "perro 0.9, gato 0.1".</li>
 </ul>
 <p>Aunque sea textual, al final todo se guarda como números porque los algoritmos solo trabajan con información numérica. Un descriptor se puede dibujar como un histograma, una barra por dimensión.</p>`,
-      check: { q: '¿Por qué en la diapositiva el color "Chocolate" se convierte en 0?', o: ['Porque el chocolate no tiene color', 'Porque los algoritmos solo trabajan con información numérica', 'Porque así se reduce el tamaño del dataset', 'Porque es la clase menos importante'], a: 1, e: 'El descriptor tenía información mixta (números y texto). Para que el algoritmo lo use se asigna un número a cada color: Chocolate 0, Naranja 1, Verde 2.' }
+      check: { q: '¿Por qué en el ejemplo de los animales el color "Chocolate" se convierte en 0?', o: ['Porque el chocolate no tiene color', 'Porque los algoritmos solo trabajan con información numérica', 'Porque así se reduce el tamaño del dataset', 'Porque es la clase menos importante'], a: 1, e: 'El descriptor tenía información mixta (números y texto). Para que el algoritmo lo use se asigna un número a cada color: Chocolate 0, Naranja 1, Verde 2.' }
     },
     {
       h: 'Datasets',
       b: `<p>Cuando se reúne una gran cantidad de datos y se organiza en categorías o secuencias, se llama {{dataset}}. Los datasets son la razón principal del auge del ML en los últimos años, porque hoy existen para casi cualquier tipo de dato.</p>
 <p>Normalmente los crea un equipo de investigación que quiere resolver un problema concreto y necesita muchos datos. Ejemplos conocidos son MNIST (dígitos escritos a mano), ImageNet (millones de fotos en miles de categorías), COCO (objetos con sus cajas) e Iris (medidas de 150 flores, que verás en varios temas).</p>`,
-      check: { q: '¿Qué hizo posible el auge reciente del ML, según las diapositivas de datasets?', o: ['Los lenguajes de programación nuevos', 'La existencia de datasets para casi todo tipo de datos', 'Las leyes de protección de datos', 'Las calculadoras científicas'], a: 1, e: 'La diapositiva dice que son precisamente los datasets los que han permitido el auge del ML.' }
+      check: { q: '¿Qué hizo posible el auge reciente del ML?', o: ['Los lenguajes de programación nuevos', 'La existencia de datasets para casi todo tipo de datos', 'Las leyes de protección de datos', 'Las calculadoras científicas'], a: 1, e: 'Son precisamente los datasets, disponibles para casi cualquier tipo de dato, los que han permitido el auge del ML.' }
     },
     {
       h: 'Los procesos de entrenamiento y predicción',
       b: `<p>Todo sistema de ML tiene dos momentos. En el <b>entrenamiento</b>, cada ejemplo pasa por un extractor de atributos, que produce su descriptor, y ese descriptor junto con su {{etiqueta}} entra al algoritmo, que aprende. En la <b>predicción</b>, una instancia nueva pasa por el mismo extractor y el {{modelo}} ya entrenado devuelve una etiqueta.</p>
-<p>La segunda diapositiva de procesos agrega vocabulario. Se elige una arquitectura (por ejemplo Naive Bayes), el entrenamiento ajusta los {{parametro|parámetros}} y la calibración ajusta los {{hiperparametro|hiperparámetros}}.</p>`,
+<p>Hay más vocabulario sobre estos procesos. Se elige una arquitectura (por ejemplo {{naive-bayes|Naive Bayes}}), el entrenamiento ajusta los {{parametro|parámetros}} y la calibración ajusta los {{hiperparametro|hiperparámetros}}.</p>`,
       sim: 'procesos',
       check: { q: 'En la fase de predicción, ¿qué recibe el modelo de clasificación?', o: ['La etiqueta correcta', 'Los atributos (el descriptor) de una instancia nueva', 'Todo el dataset de entrenamiento', 'Los hiperparámetros'], a: 1, e: 'En predicción no hay etiqueta. El extractor saca los atributos de la instancia nueva y el modelo devuelve la etiqueta.' }
     },
@@ -576,7 +576,7 @@ TEMAS.push({
 <li><b>{{validacion|Validation}}</b> permite ajustar los parámetros.</li>
 <li><b>{{prueba|Test}}</b> se usa una sola vez al final para medir de verdad.</li>
 </ul>
-<p>Cambia de modo para ver las cuatro formas de la diapositiva.</p>`,
+<p>Cambia de modo para ver las cuatro formas de dividir.</p>`,
       sim: 'division',
       check: { q: 'En la validación cruzada con 5 folds, ¿qué pasa en cada ronda?', o: ['Se entrena con todos los datos', 'Un fold distinto se usa para validar y los otros cuatro para entrenar', 'Se borra un fold para siempre', 'Se entrena 5 veces con el set de prueba'], a: 1, e: 'En cada split el fold de validación rota. Al final se promedian los resultados y el set de prueba se reserva para la evaluación final.' }
     },
@@ -614,9 +614,9 @@ TEMAS.push({
 <div><b>{{f1|F1-score}}</b><div class="fx">F1 = 2 × <span class="fr"><span>Precision × Recall</span><span>Precision + Recall</span></span></div><p>Media armónica de las dos anteriores. Úsala cuando buscas equilibrio entre ambas.</p></div>
 <div><b>{{especificidad|Especificidad}}</b><div class="fx">Specificity = <span class="fr"><span>TN</span><span>TN + FP</span></span></div><p>De los negativos reales, cuántos identificó bien. Valores altos indican que es muy bueno reconociendo negativos.</p></div>
 </div>
-<p>Las diapositivas también nombran las tasas {{tpr|TPR}} = TP/(TP+FN), que es igual al recall, {{fpr|FPR}} = FP/(FP+TN), FNR = FN/(TP+FN) y TNR = TN/(FP+TN), que es igual a la especificidad.</p>`,
-      ojo: 'En español "precisión" se usa a veces para la exactitud (accuracy). La diapositiva 6 dice que la medida usual es "la precisión" pero se refiere al porcentaje total de aciertos. En el examen fíjate si te piden accuracy (aciertos totales) o precision (TP entre TP+FP). Además la fórmula del F1 en la diapositiva 43 está rotulada como "Recall =" por error. Es el F1.',
-      check: { q: 'Un sistema detecta cáncer en radiografías. ¿Qué métrica priorizas?', o: ['Precision, porque los falsos positivos son caros', 'Recall, porque un falso negativo (no detectar a un enfermo) es muy caro', 'Accuracy, siempre', 'Especificidad, porque hay pocos enfermos'], a: 1, e: 'Dejar pasar a un enfermo es el peor error. Las diapositivas ponen detección de enfermedades como ejemplo de recall.' }
+<p>También existen las tasas {{tpr|TPR}} = TP/(TP+FN), que es igual al recall, {{fpr|FPR}} = FP/(FP+TN), FNR = FN/(TP+FN) y TNR = TN/(FP+TN), que es igual a la especificidad.</p>`,
+      ojo: 'En español "precisión" se usa a veces para la exactitud (accuracy), por ejemplo al decir que la medida usual de desempeño es "la precisión" cuando se habla del porcentaje total de aciertos. En el examen fíjate si te piden accuracy (aciertos totales) o precision (TP entre TP+FP). Además, la fórmula del F1 a veces aparece rotulada como "Recall =" por error. Es el F1.',
+      check: { q: 'Un sistema detecta cáncer en radiografías. ¿Qué métrica priorizas?', o: ['Precision, porque los falsos positivos son caros', 'Recall, porque un falso negativo (no detectar a un enfermo) es muy caro', 'Accuracy, siempre', 'Especificidad, porque hay pocos enfermos'], a: 1, e: 'Dejar pasar a un enfermo es el peor error, y por eso la detección de enfermedades es el ejemplo clásico de recall.' }
     },
     {
       h: 'El espacio ROC',
@@ -628,9 +628,9 @@ TEMAS.push({
     {
       h: 'La matriz de confusión',
       b: `<p>Con más de dos clases se usa la {{matriz-confusion|matriz de confusión}}. Muestra cuántas veces el modelo confundió una categoría con otra. La diagonal principal tiene los aciertos de cada clase.</p>
-<p>Este es el ejemplo de la diapositiva 48 con el dataset Iris. Pasa el cursor o toca cada celda.</p>`,
+<p>Este es un ejemplo con el dataset Iris. Pasa el cursor o toca cada celda.</p>`,
       sim: 'iris',
-      ojo: 'En la diapositiva las filas (eje vertical) son la clase verdadera y las columnas (eje horizontal) la predicha. Hay libros que lo hacen al revés, así que siempre lee los ejes.',
+      ojo: 'Aquí las filas (eje vertical) son la clase verdadera y las columnas (eje horizontal) la predicha. Hay libros que lo hacen al revés, así que siempre lee los ejes.',
       check: { q: 'En la matriz de Iris, ¿qué significa el 1 fuera de la diagonal?', mat: [['Real ↓  Predicha →', 'setosa', 'versicolor', 'virginica'], ['setosa', 13, 0, 0], ['versicolor', 0, 15, 1], ['virginica', 0, 0, 9]], o: ['Una virginica se predijo como setosa', 'Una versicolor se predijo como virginica', 'Hay una sola setosa', 'El modelo acertó una vez'], a: 1, e: 'Está en la fila versicolor (verdadera) y la columna virginica (predicha).' }
     },
     {
@@ -643,7 +643,7 @@ TEMAS.push({
 <li><b>{{jupyter|Jupyter Notebook}}</b>, un ambiente web interactivo de notebooks con código y datos. Sus kernels permiten usar Python, R, C++, Julia, Kotlin, Ruby y otros.</li>
 <li><b>{{colab|Google Colab}}</b>, de Google Research. Es un Jupyter alojado en la nube que no requiere configuración y da acceso gratis a GPUs.</li>
 </ul>`,
-      check: { q: '¿Qué es Google Colab?', o: ['Un dataset de imágenes', 'Un servicio de Jupyter Notebook alojado que no requiere configuración y ofrece GPUs gratis', 'Un framework de redes neuronales de Facebook', 'Un tipo de red convolucional'], a: 1, e: 'Es exactamente cómo lo define la diapositiva 53.' }
+      check: { q: '¿Qué es Google Colab?', o: ['Un dataset de imágenes', 'Un servicio de Jupyter Notebook alojado que no requiere configuración y ofrece GPUs gratis', 'Un framework de redes neuronales de Facebook', 'Un tipo de red convolucional'], a: 1, e: 'Es un Jupyter alojado en la nube de Google, sin instalar nada y con GPUs gratis.' }
     }
   ],
   resumen: [
@@ -662,7 +662,7 @@ TEMAS.push({
 
 TEMAS.push({
   n: 2, slug: 'tema-2', titulo: 'Tipos de aprendizaje', corto: 'Tipos de aprendizaje',
-  diap: 'Diapositivas 54 a 72', min: 40,
+  min: 40,
   intro: 'Supervisado, no supervisado, semi-supervisado y por refuerzo. La diferencia está en cuánta ayuda humana recibe el sistema.',
   pasos: [
     {
@@ -670,44 +670,44 @@ TEMAS.push({
       b: `<p>Un {{modelo}} es un sistema entrenado con un conjunto de datos. Aprende las características presentes en esos datos y luego las busca en instancias que nunca ha visto, para asignarles una categoría o calcular un valor.</p>
 <p>Los sistemas de ML se dividen según si se entrenan con o sin supervisión humana. Hay cuatro tipos.</p>
 <div class="chips4"><span>Supervisado</span><span>No supervisado</span><span>Semi-supervisado</span><span>Por refuerzo</span></div>`,
-      check: { q: '¿Cuál es el criterio para dividir los sistemas de ML en estos cuatro tipos?', o: ['El lenguaje de programación', 'Si se entrenan con o sin supervisión humana', 'El tamaño de la red', 'Si usan GPU'], a: 1, e: 'La diapositiva 55 dice que se dividen según si son entrenados con o sin supervisión humana.' }
+      check: { q: '¿Cuál es el criterio para dividir los sistemas de ML en estos cuatro tipos?', o: ['El lenguaje de programación', 'Si se entrenan con o sin supervisión humana', 'El tamaño de la red', 'Si usan GPU'], a: 1, e: 'Se dividen según si son entrenados con o sin supervisión humana.' }
     },
     {
       h: 'Aprendizaje supervisado',
       b: `<p>En el {{supervisado|aprendizaje supervisado}} cada dato de entrenamiento trae la respuesta deseada, que se llama {{etiqueta}}. Es como estudiar con un solucionario.</p>
-<p>Hay dos tareas típicas. En {{clasificacion|clasificación}} la pregunta es "¿qué es?" y la respuesta es una categoría (gato, spam). En {{regresion|regresión}} la pregunta es "¿cuánto?" y la respuesta es un número, como el precio de un auto según su kilometraje, edad y marca. A estos sistemas se les llama predictores.</p>`,
+<p>Hay dos tareas típicas. En {{clasificacion|clasificación}} la pregunta es "¿qué es?" y la respuesta es una categoría (gato, spam). En {{regresion|regresión}} la pregunta es "¿cuánto?" y la respuesta es un número, como el precio de un auto según su kilometraje, edad y marca. A estos sistemas se les llama {{predictor|predictores}}.</p>`,
       sim: 'clasreg',
-      after: `<p>Los sistemas supervisados más importantes son regresión lineal, regresión logística, k-vecinos más cercanos (k-NN), máquinas de vectores de soporte (SVM), árboles de decisión y bosques aleatorios, y redes neuronales artificiales.</p>`,
+      after: `<p>Los sistemas supervisados más importantes son regresión lineal, regresión logística, {{knn|k-vecinos más cercanos (k-NN)}}, máquinas de vectores de soporte (SVM), árboles de decisión y bosques aleatorios, y redes neuronales artificiales.</p>`,
       check: { q: 'Predecir el precio de una casa a partir de sus metros cuadrados es...', o: ['Clasificación', 'Regresión', 'Clustering', 'Aprendizaje por refuerzo'], a: 1, e: 'La salida es un número continuo. Eso es regresión.' }
     },
     {
       h: 'Aprendizaje no supervisado',
       b: `<p>En el {{no-supervisado|aprendizaje no supervisado}} los datos no tienen etiqueta. El sistema aprende sin guía ni maestro.</p>
-<p>El ejemplo de la diapositiva es un blog. Nadie le dice al algoritmo a qué grupo pertenece cada visitante, pero él descubre solo que el 40 % son hombres que leen cómics por la tarde y el 20 % son jóvenes de ciencia ficción que entran los fines de semana. Presiona el botón.</p>`,
+<p>Piensa en un blog. Nadie le dice al algoritmo a qué grupo pertenece cada visitante, pero él descubre solo que el 40 % son hombres que leen cómics por la tarde y el 20 % son jóvenes de ciencia ficción que entran los fines de semana. Presiona el botón.</p>`,
       sim: 'blog',
       after: `<p>Los sistemas no supervisados más importantes son tres familias.</p>
 <ul>
-<li><b>{{clustering|Agrupamiento (clustering)}}</b>. K-medias, agrupamiento jerárquico y maximización de la expectativa.</li>
-<li><b>Reducción y visualización de la dimensionalidad</b>. {{pca|PCA}}, Kernel PCA, LLE y {{tsne|t-SNE}}.</li>
-<li><b>Aprendizaje de reglas de asociación</b>. Apriori y Eclat, del tipo "quien compra pan también compra leche".</li>
+<li><b>{{clustering|Agrupamiento (clustering)}}</b>. K-medias, agrupamiento jerárquico y {{em|maximización de la expectativa}}.</li>
+<li><b>{{reduccion-dim|Reducción y visualización de la dimensionalidad}}</b>. {{pca|PCA}}, {{kernel-pca|Kernel PCA}}, {{lle|LLE}} y {{tsne|t-SNE}}.</li>
+<li><b>Aprendizaje de {{reglas-asociacion|reglas de asociación}}</b>. {{apriori|Apriori}} y {{eclat|Eclat}}, del tipo "quien compra pan también compra leche".</li>
 </ul>
 <p>También se usa para la detección de {{anomalia|anomalías}} de funcionamiento, como una máquina que empieza a comportarse raro.</p>`,
-      check: { q: '¿Cuál de estos NO es un algoritmo no supervisado según las diapositivas?', o: ['K-means', 'PCA', 'Apriori', 'Regresión logística'], a: 3, e: 'La regresión logística es supervisada porque necesita etiquetas.' }
+      check: { q: '¿Cuál de estos NO es un algoritmo no supervisado?', o: ['K-means', 'PCA', 'Apriori', 'Regresión logística'], a: 3, e: 'La regresión logística es supervisada porque necesita etiquetas.' }
     },
     {
       h: 'Aprendizaje semi-supervisado',
       b: `<p>El {{semi-supervisado|semi-supervisado}} combina los dos anteriores. Normalmente hay muchos datos sin etiqueta y muy pocos etiquetados. Primero se entrena de manera no supervisada (se encuentran grupos) y luego el sistema completo se ajusta con técnicas supervisadas.</p>
 <p>Un ejemplo cotidiano es una app de fotos que agrupa las caras de la misma persona. Tú solo le pones el nombre a una foto y lo aplica a todo el grupo.</p>`,
       sim: 'semi',
-      check: { q: '¿Cómo se entrenan los algoritmos semi-supervisados según la diapositiva 69?', o: ['Solo con datos etiquetados', 'Primero de manera no supervisada y luego se ajustan con técnicas supervisadas', 'Con recompensas y castigos', 'Sin ningún dato'], a: 1, e: 'Son entrenados secuencialmente de forma no supervisada y el sistema completo se ajusta con aprendizaje supervisado.' }
+      check: { q: '¿Cómo se entrenan los algoritmos semi-supervisados?', o: ['Solo con datos etiquetados', 'Primero de manera no supervisada y luego se ajustan con técnicas supervisadas', 'Con recompensas y castigos', 'Sin ningún dato'], a: 1, e: 'Son entrenados secuencialmente de forma no supervisada y el sistema completo se ajusta con aprendizaje supervisado.' }
     },
     {
       h: 'Aprendizaje por refuerzo',
       b: `<p>El {{refuerzo|aprendizaje por refuerzo}} es muy diferente. Un {{agente}} observa el entorno, elige y ejecuta acciones, y recibe {{recompensa|recompensas}} si le va bien o penalizaciones si le va mal. Así aprende solo la mejor estrategia, que se llama {{politica|política}}. La política define qué acción tomar en cada situación.</p>
-<p>El ciclo de la diapositiva 72 es observar, elegir una acción con la política, actuar, recibir recompensa o castigo, actualizar la política y repetir hasta encontrar la óptima.</p>
+<p>El ciclo es observar, elegir una acción con la política, actuar, recibir recompensa o castigo, actualizar la política y repetir hasta encontrar la óptima.</p>
 <p>Aquí el robot debe llegar a la batería sin caer en el fuego. Entrénalo y mira cómo las flechas (su política) mejoran.</p>`,
       sim: 'refuerzo',
-      check: { q: 'En aprendizaje por refuerzo, ¿qué es la política?', o: ['El conjunto de etiquetas', 'La estrategia que define qué acción ejecuta el agente en cada situación', 'La función de pérdida', 'El número de episodios'], a: 1, e: 'Así la definen las diapositivas 71 y 72.' }
+      check: { q: 'En aprendizaje por refuerzo, ¿qué es la política?', o: ['El conjunto de etiquetas', 'La estrategia que define qué acción ejecuta el agente en cada situación', 'La función de pérdida', 'El número de episodios'], a: 1, e: 'La política es la regla que el agente sigue para elegir sus acciones.' }
     },
     {
       h: 'Juego: ¿qué tipo de aprendizaje es?',
@@ -726,7 +726,7 @@ TEMAS.push({
 
 TEMAS.push({
   n: 3, slug: 'tema-3', titulo: 'Clustering', corto: 'Clustering',
-  diap: 'Diapositivas 73 a 83', min: 35,
+  min: 35,
   intro: 'Dos formas de agrupar datos sin etiquetas: construir una jerarquía de grupos o partir los datos en k grupos alrededor de centroides.',
   pasos: [
     {
@@ -736,22 +736,22 @@ TEMAS.push({
 <li><b>{{aglomerativo|Aglomerativa}}</b>, de abajo hacia arriba. Cada observación empieza en su propio grupo y en cada paso se unen los dos grupos más cercanos.</li>
 <li><b>{{divisivo|Divisiva}}</b>, de arriba hacia abajo. Todas empiezan en un solo grupo y se va dividiendo.</li>
 </ul>
-<p>El árbol resultante se llama {{dendrograma}}. Avanza paso a paso con el ejemplo de la diapositiva (a, b, c, d, e, f).</p>`,
+<p>El árbol resultante se llama {{dendrograma}}. Avanza paso a paso con seis puntos (a, b, c, d, e, f).</p>`,
       sim: 'jerarquico',
       check: { q: 'En el enfoque aglomerativo, ¿cómo empieza el algoritmo?', o: ['Con todas las observaciones en un solo grupo', 'Con cada observación en su propio grupo', 'Con k centroides aleatorios', 'Con las etiquetas de cada dato'], a: 1, e: 'Aglomerativo es ascendente: cada punto es su propio grupo y se van mezclando.' }
     },
     {
       h: 'Cómo se mide "cerca"',
       b: `<p>Para unir los grupos más cercanos hay que decidir dos cosas.</p>
-<p>La <b>métrica entre elementos</b> mide la distancia entre dos puntos. Las de la diapositiva son {{euclidiana|euclidiana}}, euclidiana al cuadrado, {{manhattan|Manhattan}}, distancia máxima, {{mahalanobis|Mahalanobis}} y {{coseno|similitud coseno}}.</p>
-<p>El <b>{{enlace|criterio de enlace}} entre conjuntos</b> dice cómo medir la distancia entre dos grupos. Enlace simple usa el par más cercano, enlace completo el par más lejano, la media promedia todos los pares y la mínima energía es otro criterio más avanzado.</p>
+<p>La <b>métrica entre elementos</b> mide la distancia entre dos puntos. Las más comunes son {{euclidiana|euclidiana}}, euclidiana al cuadrado, {{manhattan|Manhattan}}, {{distancia-maxima|distancia máxima}}, {{mahalanobis|Mahalanobis}} y {{coseno|similitud coseno}}.</p>
+<p>El <b>{{enlace|criterio de enlace}} entre conjuntos</b> dice cómo medir la distancia entre dos grupos. Enlace simple usa el par más cercano, enlace completo el par más lejano, la media promedia todos los pares y la {{minima-energia|mínima energía}} es otro criterio más avanzado.</p>
 <p>Arrastra los puntos para comparar métricas y luego cambia a "Enlaces".</p>`,
       sim: 'distancias',
       check: { q: 'El enlace simple mide la distancia entre dos grupos usando...', o: ['El par de puntos más lejano', 'El par de puntos más cercano', 'El promedio de todos los pares', 'Los centroides'], a: 1, e: 'Simple = vecinos más cercanos. Completo = los más lejanos.' }
     },
     {
       h: 'K-medias (k-means)',
-      b: `<p>{{kmeans|K-medias}} busca partir n observaciones en k grupos, de forma que cada observación pertenezca al grupo cuyo valor medio (su {{centroide}}) esté más cerca. Se usa mucho en minería de datos.</p>
+      b: `<p>{{kmeans|K-medias}} busca partir n observaciones en k grupos, de forma que cada observación pertenezca al grupo cuyo valor medio (su {{centroide}}) esté más cerca. Se usa mucho en {{mineria-datos|minería de datos}}.</p>
 <p>El algoritmo tiene cuatro pasos.</p>
 <ol class="pasosk">
 <li>Se generan k centroides iniciales al azar.</li>
@@ -774,7 +774,7 @@ TEMAS.push({
 
 TEMAS.push({
   n: 4, slug: 'tema-4', titulo: 'Clasificación y redes neuronales', corto: 'Clasificación y ANN',
-  diap: 'Diapositivas 84 a 130', min: 95,
+  min: 95,
   intro: 'Los algoritmos supervisados clásicos (regresión lineal y logística, árboles, random forest, SVM) y las redes neuronales artificiales con su entrenamiento.',
   pasos: [
     {
@@ -790,7 +790,7 @@ TEMAS.push({
     },
     {
       h: 'Regresión logística',
-      b: `<p>La {{regresion-logistica|regresión logística}} es un método estadístico para predecir clases binarias. Es dicotómica porque solo hay dos opciones. Es de los algoritmos más sencillos de ML.</p>
+      b: `<p>La {{regresion-logistica|regresión logística}} es un método estadístico para predecir clases binarias. Es {{dicotomico|dicotómica}} porque solo hay dos opciones. Es de los algoritmos más sencillos de ML.</p>
 <p>Calcula lo mismo que la regresión lineal y luego lo pasa por la función {{sigmoide}} σ, que tiene forma de S y aplasta cualquier número entre 0 y 1. El resultado se lee como la probabilidad de pertenecer a la clase positiva.</p>
 <div class="fx big">p̂ = h<sub>θ</sub>(x) = σ(θ<sup>T</sup> · x) &nbsp;&nbsp; σ(t) = <span class="fr"><span>1</span><span>1 + e<sup>−t</sup></span></span></div>
 <p>Luego se decide con un {{umbral}} de 0.5. Si p̂ &lt; 0.5 la predicción es 0, y si p̂ ≥ 0.5 es 1.</p>`,
@@ -800,7 +800,7 @@ TEMAS.push({
     {
       h: 'Árboles de decisión',
       b: `<p>Los {{arbol-decision|árboles de decisión}} son versátiles. Hacen clasificación, regresión y hasta tareas con múltiples salidas, y se ajustan a datasets complejos.</p>
-<p>Según la diapositiva 91 tienen cuatro elementos. Los {{nodo|nodos}} son momentos de decisión, los vectores de números son la solución final, las flechas unen nodos y representan acciones, y las etiquetas dan nombre a cada acción.</p>
+<p>Tienen cuatro elementos. Los {{nodo|nodos}} son momentos de decisión, los vectores de números son la solución final, las flechas unen nodos y representan acciones, y las etiquetas dan nombre a cada acción.</p>
 <p>Sus reglas son que hay un único nodo inicial al que no apunta ninguna flecha, que cada otro nodo recibe una sola flecha y que por eso hay un único camino a cada nodo. Las decisiones son excluyentes y no hay marcha atrás.</p>
 <p>Este es el árbol de Géron para el dataset Iris. Mueve las medidas del pétalo y mira el camino.</p>`,
       sim: 'arbol',
@@ -821,7 +821,7 @@ TEMAS.push({
       h: 'Máquinas de vectores de soporte (SVM)',
       b: `<p>Una {{svm|SVM}} puede hacer clasificación lineal o no lineal, regresión y detección de {{outlier|outliers}}. Es de los modelos más populares y va bien con datasets complejos de tamaño pequeño o mediano.</p>
 <p>La idea es buscar el {{hiperplano}} que separa las dos clases con el mayor {{margen}} posible. Los puntos que tocan las dos líneas paralelas al hiperplano se llaman {{vectores-soporte|vectores de soporte}}.</p>
-<p>Compara las tres hipótesis de la diapositiva 100 y luego la línea de la SVM.</p>`,
+<p>Compara dos hipótesis, H1 y H2, con la línea de la SVM.</p>`,
       sim: 'svm',
       check: { q: '¿Qué son los vectores de soporte?', o: ['Todos los puntos del dataset', 'Los puntos que quedan sobre las líneas paralelas al hiperplano y definen el margen', 'Los pesos de una red neuronal', 'Los centroides de k-means'], a: 1, e: 'Son los puntos más cercanos al hiperplano. Si los mueves, cambia la solución.' }
     },
@@ -834,7 +834,7 @@ TEMAS.push({
 <li><b>Kernel {{rbf|RBF}}</b> (función de base radial). Agrega características calculadas con una función de similitud que mide cuánto se parece cada instancia a un punto de referencia.</li>
 </ul>`,
       sim: 'kernel',
-      check: { q: '¿Qué permite el truco del kernel?', o: ['Entrenar sin datos', 'Operar en un espacio de muchas dimensiones sin calcular las coordenadas, solo productos escalares', 'Eliminar los vectores de soporte', 'Convertir una SVM en un árbol'], a: 1, e: 'Es la definición de la diapositiva 106.' }
+      check: { q: '¿Qué permite el truco del kernel?', o: ['Entrenar sin datos', 'Operar en un espacio de muchas dimensiones sin calcular las coordenadas, solo productos escalares', 'Eliminar los vectores de soporte', 'Convertir una SVM en un árbol'], a: 1, e: 'Solo calcula productos escalares, nunca las coordenadas en el espacio grande.' }
     },
     {
       h: 'La neurona artificial y el perceptrón',
@@ -851,7 +851,7 @@ TEMAS.push({
     },
     {
       h: 'Funciones de activación',
-      b: `<p>La {{funcion-activacion|función de activación}} decide cuánto "se enciende" la neurona según su suma z. Las estándar de la diapositiva 114 son tres, más el escalón del perceptrón original.</p>`,
+      b: `<p>La {{funcion-activacion|función de activación}} decide cuánto "se enciende" la neurona según su suma z. Las tres estándar son ReLU, tanh y sigmoide, y además está el escalón del perceptrón original.</p>`,
       sim: 'activaciones',
       check: { q: '¿Cuál es la fórmula de ReLU?', o: ['1 / (1 + e⁻ˣ)', 'tanh(x)', 'max(0, x)', 'x²'], a: 2, e: 'ReLU deja pasar los positivos tal cual y convierte los negativos en 0.' }
     },
@@ -862,7 +862,7 @@ TEMAS.push({
       sim: 'xor',
       after: `<p>El MLP se usa mucho para clasificar, con una salida por clase. Esa salida se puede reemplazar por una capa {{softmax}}, que convierte los números en una distribución de probabilidad. Cada salida es la probabilidad estimada de su clase y todas suman 1.</p>`,
       sim2: 'softmax',
-      check: { q: '¿Cuándo una red neuronal se llama DNN según las diapositivas?', o: ['Cuando tiene una capa oculta', 'Cuando tiene dos o más capas ocultas', 'Cuando usa softmax', 'Cuando usa ReLU'], a: 1, e: 'Dos o más capas ocultas la convierten en deep neural network.' }
+      check: { q: '¿Cuándo una red neuronal se llama DNN?', o: ['Cuando tiene una capa oculta', 'Cuando tiene dos o más capas ocultas', 'Cuando usa softmax', 'Cuando usa ReLU'], a: 1, e: 'Dos o más capas ocultas la convierten en deep neural network.' }
     },
     {
       h: 'Función de pérdida y descenso del gradiente',
@@ -874,7 +874,7 @@ TEMAS.push({
     },
     {
       h: 'Backpropagation',
-      b: `<p>El algoritmo de {{backpropagation}} tiene cuatro pasos en la diapositiva 126.</p>
+      b: `<p>El algoritmo de {{backpropagation}} tiene cuatro pasos.</p>
 <ol>
 <li>Hacer una predicción para cada instancia de entrenamiento (el {{forward}}).</li>
 <li>Medir el error de cada instancia.</li>
@@ -883,7 +883,7 @@ TEMAS.push({
 </ol>
 <p>En resumen, backpropagation calcula cuánto error cometió cada neurona repartiéndolo hacia atrás. Con ese error se calcula el gradiente de cada neurona (la derivada parcial del costo con respecto a los pesos) y se da un paso en sentido contrario. La optimización la hace el descenso del gradiente.</p>`,
       sim: 'backprop',
-      after: `<p>Si quieres jugar con una red real en el navegador, la diapositiva 128 recomienda <a href="https://playground.tensorflow.org/">TensorFlow Playground</a>.</p>`,
+      after: `<p>Si quieres jugar con una red real en el navegador, te recomiendo <a href="https://playground.tensorflow.org/">TensorFlow Playground</a>.</p>`,
       check: { q: 'En backpropagation, ¿en qué dirección se recorren las capas para repartir el error?', o: ['De la entrada a la salida', 'De la salida hacia la entrada (en reversa)', 'Al azar', 'Solo la última capa'], a: 1, e: 'El paso 3 dice atravesar las capas en reversa.' }
     }
   ],
@@ -904,7 +904,7 @@ TEMAS.push({
 /* Lecciones, temas 5 a 10 */
 TEMAS.push({
   n: 5, slug: 'tema-5', titulo: 'Deep Learning', corto: 'Deep Learning',
-  diap: 'Diapositivas 131 a 138', min: 20,
+  min: 20,
   intro: 'Dónde encaja el aprendizaje profundo dentro de la IA, qué lo hace distinto del ML clásico y por qué despegó.',
   pasos: [
     {
@@ -915,14 +915,14 @@ TEMAS.push({
     },
     {
       h: 'Qué es Deep Learning',
-      b: `<p>El {{deep-learning|Deep Learning}} es una subárea del aprendizaje automático que usa redes neuronales profundas, es decir, con muchas capas, junto con algoritmos nuevos para preparar los datos y regularizar el modelo, como incrustaciones de palabras (word embeddings), abandonos ({{dropout}}) y aumento de datos (data augmentation).</p>
+      b: `<p>El {{deep-learning|Deep Learning}} es una subárea del aprendizaje automático que usa redes neuronales profundas, es decir, con muchas capas, junto con algoritmos nuevos para preparar los datos y {{regularizacion|regularizar}} el modelo, como incrustaciones de palabras ({{word-embeddings|word embeddings}}), abandonos ({{dropout}}) y {{data-augmentation|aumento de datos (data augmentation)}}.</p>
 <p>Se inspira en la neurociencia, porque las redes neuronales son un modelo de la actividad del cerebro. Las redes artificiales tienen un número finito de capas y conexiones y una dirección de propagación de la información definida de antemano.</p>
 <p>Su primer requisito es una base de datos enorme para entrenarse, por eso importa tanto el {{big-data|Big Data}}. La razón de su popularidad son el Big Data y las {{gpu|GPUs}}.</p>`,
-      check: { q: 'Según la diapositiva 137, ¿cuáles son las dos razones de la popularidad del Deep Learning?', o: ['Python y Jupyter', 'Big Data y GPUs', 'SVM y árboles', 'Internet y teléfonos'], a: 1, e: 'Big Data y unidades de procesamiento gráfico (GPUs).' }
+      check: { q: '¿Cuáles son las dos razones de la popularidad del Deep Learning?', o: ['Python y Jupyter', 'Big Data y GPUs', 'SVM y árboles', 'Internet y teléfonos'], a: 1, e: 'Big Data y unidades de procesamiento gráfico (GPUs).' }
     },
     {
       h: 'ML clásico contra Deep Learning',
-      b: `<p>La diferencia de la diapositiva 138 está en quién extrae las características. Cambia entre los dos modos.</p>`,
+      b: `<p>La diferencia está en quién extrae las características. Cambia entre los dos modos.</p>`,
       sim: 'mlvsdl',
       check: { q: 'En Deep Learning, ¿quién hace la extracción de características?', o: ['Un experto humano a mano', 'La misma red, junto con la clasificación', 'No se extraen características', 'Un árbol de decisión'], a: 1, e: 'En DL la red aprende la extracción de características y la clasificación a la vez.' }
     }
@@ -938,7 +938,7 @@ TEMAS.push({
 
 TEMAS.push({
   n: 6, slug: 'tema-6', titulo: 'Redes neuronales convolucionales (CNN)', corto: 'CNN',
-  diap: 'Diapositivas 139 a 163', min: 60,
+  min: 60,
   intro: 'Las redes que miran imágenes: convolución, pooling, capas totalmente conectadas, frameworks, detección de objetos con R-CNN y detección de pose.',
   pasos: [
     {
@@ -966,7 +966,7 @@ TEMAS.push({
     {
       h: 'Capas totalmente conectadas y softmax',
       b: `<p>Las últimas capas son {{totalmente-conectada|totalmente conectadas}} y generan la salida de la red. Son perceptrones multicapa que producen un vector de n dimensiones, donde n es la cantidad de categorías del dataset.</p>
-<p>Al final se pone una capa softmax para que la suma de todas las salidas sea 1. Este es el ejemplo de la diapositiva 150. Mueve los valores.</p>`,
+<p>Al final se pone una capa softmax para que la suma de todas las salidas sea 1. Mueve los valores de este ejemplo.</p>`,
       sim: 'softmax',
       check: { q: 'Si el dataset tiene 10 categorías, ¿qué tamaño tiene el vector de salida?', o: ['1', '10', 'El tamaño de la imagen', '32'], a: 1, e: 'n depende de la cantidad de categorías.' }
     },
@@ -982,14 +982,14 @@ TEMAS.push({
 <div><b>Theano</b><span>Dejó de actualizarse en 2017</span></div>
 </div>
 <p>Caffe significa Convolutional Architecture for Fast Feature Embedding. Los proyectos de ejemplo son Google Quick Draw, la API Vision de Cloud, MediaPipe y Ultralytics YOLO.</p>`,
-      check: { q: '¿Qué empresa desarrolló PyTorch según las diapositivas?', o: ['Google', 'Microsoft', 'Facebook', 'Berkeley'], a: 2, e: 'TensorFlow es de Google, PyTorch de Facebook, CNTK de Microsoft y Caffe de Berkeley.' }
+      check: { q: '¿Qué empresa desarrolló PyTorch?', o: ['Google', 'Microsoft', 'Facebook', 'Berkeley'], a: 2, e: 'TensorFlow es de Google, PyTorch de Facebook, CNTK de Microsoft y Caffe de Berkeley.' }
     },
     {
       h: 'R-CNN, detectar objetos',
       b: `<p>Las {{rcnn|R-CNN}} (redes convolucionales de región) detectan objetos dentro de una imagen. La detección entrega dos cosas, la categoría del objeto y su {{bounding-box|bounding box}} (la caja que lo encierra). Por eso el dataset de entrenamiento debe estar etiquetado con ambos datos.</p>
 <p>Su arquitectura tiene una {{rpn|Region Proposal Network}}, que propone las regiones donde podría haber un objeto, y una CNN que clasifica cada región. Las implementaciones más conocidas son {{yolo|YOLO}}, Fast R-CNN y Faster R-CNN.</p>`,
       sim: 'rcnn',
-      ojo: 'Las diapositivas listan YOLO junto a Fast y Faster R-CNN. Técnicamente YOLO mira la imagen completa en una sola pasada sin proponer regiones aparte, pero para el examen responde como dice el material.',
+      ojo: 'YOLO suele aparecer junto a Fast y Faster R-CNN como implementación de detección. Técnicamente YOLO mira la imagen completa en una sola pasada sin proponer regiones aparte, pero si te piden ejemplos de R-CNN puedes nombrar los tres.',
       check: { q: '¿Qué dos datos entrega una R-CNN por cada objeto?', o: ['Media y desviación estándar', 'Categoría y bounding box', 'Texto y audio', 'Generador y discriminador'], a: 1, e: 'Categoría del objeto y su bounding box.' }
     },
     {
@@ -1013,7 +1013,7 @@ TEMAS.push({
 
 TEMAS.push({
   n: 7, slug: 'tema-7', titulo: 'Redes generativas adversarias (GAN)', corto: 'GAN',
-  diap: 'Diapositivas 164 a 180', min: 35,
+  min: 35,
   intro: 'Dos redes que compiten. Una falsifica y la otra intenta descubrir el engaño, y en el proceso la primera aprende a crear imágenes nuevas.',
   pasos: [
     {
@@ -1027,7 +1027,7 @@ TEMAS.push({
       b: `<p>El {{generador}} toma {{ruido}} aleatorio de un {{espacio-latente|espacio latente}} y lo convierte en un candidato, por ejemplo una imagen. El {{discriminador}} recibe imágenes reales y las del generador, y debe decir cuáles son reales.</p>
 <p>El objetivo del generador es aumentar el error del discriminador, es decir, engañarlo con elementos sintéticos que parezcan venir de los datos auténticos. Piensa en un falsificador de billetes contra un detective.</p>`,
       sim: 'gandiag',
-      check: { q: '¿Cuál es el objetivo del aprendizaje de la red generativa?', o: ['Reducir el error del discriminador', 'Aumentar el índice de error del discriminador, es decir, engañarlo', 'Clasificar imágenes reales', 'Comprimir imágenes'], a: 1, e: 'Así lo dice la diapositiva 170.' }
+      check: { q: '¿Cuál es el objetivo del aprendizaje de la red generativa?', o: ['Reducir el error del discriminador', 'Aumentar el índice de error del discriminador, es decir, engañarlo', 'Clasificar imágenes reales', 'Comprimir imágenes'], a: 1, e: 'El generador gana cuando el discriminador confunde sus imágenes con reales.' }
     },
     {
       h: 'El juego del entrenamiento',
@@ -1038,9 +1038,9 @@ TEMAS.push({
     },
     {
       h: 'Aplicaciones de las GANs',
-      b: `<p>Las diapositivas muestran nueve aplicaciones. Une cada nombre con lo que hace.</p>`,
+      b: `<p>Estas son nueve aplicaciones. Une cada nombre con lo que hace.</p>`,
       sim: 'ganapps',
-      ojo: 'La diapositiva 179 dice "BiGAN" pero la cita es Brock y otros (2019), que es BigGAN, la GAN de imágenes en alta resolución. Si te preguntan por BiGAN según el material, es la de generación de imágenes en alta resolución.',
+      ojo: 'A veces BigGAN aparece escrita como "BiGAN". Es la GAN de imágenes en alta resolución (Brock y otros, 2019). Si te preguntan por BiGAN en este contexto, responde alta resolución.',
       check: { q: '¿Qué hace SRGAN?', o: ['Traducir texto a imagen', 'Aumentar la resolución de las imágenes', 'Detectar poses', 'Clasificar con softmax'], a: 1, e: 'Super-resolution GAN (Ledig y otros, 2016).' }
     }
   ],
@@ -1055,14 +1055,14 @@ TEMAS.push({
 
 TEMAS.push({
   n: 8, slug: 'tema-8', titulo: 'Redes neuronales recurrentes (RNN)', corto: 'RNN y LSTM',
-  diap: 'Diapositivas 181 a 201', min: 45,
+  min: 45,
   intro: 'Redes con memoria que procesan secuencias: frases, audio, series de tiempo y videos.',
   pasos: [
     {
       h: 'Qué es una RNN',
       b: `<p>Las {{rnn|RNN}} son ideales para modelar {{serie-temporal|series temporales}}. Su arquitectura tiene cierta memoria y por eso un sentido del tiempo. Algunas neuronas reciben la salida de una capa y la inyectan en una capa de un nivel anterior.</p>
-<p>Pueden predecir el futuro hasta cierto punto, como el precio de las acciones o la trayectoria de un vehículo autónomo. A diferencia de otras redes, trabajan con secuencias de longitud arbitraria (frases, documentos, audio), así que sirven para procesamiento de lenguaje natural, traducción automática, voz a texto y análisis de sentimientos. También pueden componer melodías y generar descripciones de imágenes.</p>`,
-      check: { q: '¿Qué ventaja tienen las RNN frente a otras redes según la diapositiva 183?', o: ['Solo aceptan imágenes de 224×224', 'Trabajan con secuencias de longitud arbitraria', 'No necesitan entrenamiento', 'No tienen pesos'], a: 1, e: 'Otras redes reciben entradas de tamaño fijo.' }
+<p>Pueden predecir el futuro hasta cierto punto, como el precio de las acciones o la trayectoria de un vehículo autónomo. A diferencia de otras redes, trabajan con secuencias de longitud arbitraria (frases, documentos, audio), así que sirven para {{pln|procesamiento de lenguaje natural}}, traducción automática, voz a texto y análisis de sentimientos. También pueden componer melodías y generar descripciones de imágenes.</p>`,
+      check: { q: '¿Qué ventaja tienen las RNN frente a otras redes?', o: ['Solo aceptan imágenes de 224×224', 'Trabajan con secuencias de longitud arbitraria', 'No necesitan entrenamiento', 'No tienen pesos'], a: 1, e: 'Otras redes reciben entradas de tamaño fijo.' }
     },
     {
       h: 'La neurona recurrente',
@@ -1075,7 +1075,7 @@ TEMAS.push({
     },
     {
       h: 'Secuencias de entrada y salida',
-      b: `<p>La diapositiva 192 muestra cuatro formas de conectar entradas y salidas. Toca cada una.</p>`,
+      b: `<p>Hay cuatro formas de conectar entradas y salidas. Toca cada una.</p>`,
       sim: 'secuencias',
       check: { q: 'Analizar el sentimiento de una reseña (positiva o negativa) es...', o: ['Secuencia a secuencia', 'Secuencia a vector', 'Vector a secuencia', 'Vector a vector'], a: 1, e: 'Entra una secuencia de palabras y sale un solo resultado.' }
     },
@@ -1084,7 +1084,7 @@ TEMAS.push({
       b: `<p>La célula {{lstm|LSTM}} (Long Short-Term Memory) se parece a la básica pero rinde mejor y converge más rápido. Maneja dos vectores de estado separados, h<sub>t</sub>, que es el estado de corto plazo, y c<sub>t</sub>, el de largo plazo.</p>
 <p>Una LSTM aprende a reconocer una entrada importante (trabajo de la {{compuertas|input gate}}), a guardarla en c<sub>t</sub> y conservarla mientras la necesite (trabajo de la forget gate), y a sacar lo que necesite en cada momento (output gate). Por eso captura patrones de largo plazo en series de tiempo, textos largos y audio.</p>`,
       sim: 'lstm',
-      ojo: 'La diapositiva 193 dice que la LSTM "detectará dependencias a corto plazo". En el libro de Géron, que es la fuente, dice dependencias a largo plazo, y eso es lo que la hace especial. Si te preguntan qué ventaja tiene la LSTM, la respuesta es capturar dependencias de largo plazo.',
+      ojo: 'Puedes encontrar escrito que la LSTM detecta dependencias "a corto plazo". Lo correcto, y lo que la hace especial, es que captura dependencias a largo plazo. Si te preguntan qué ventaja tiene la LSTM, la respuesta es esa.',
       check: { q: 'En una LSTM, ¿qué representa c_t?', o: ['El estado de corto plazo', 'El estado de largo plazo', 'La entrada', 'La etiqueta'], a: 1, e: 'h_t es corto plazo y c_t es largo plazo.' }
     },
     {
@@ -1108,7 +1108,7 @@ TEMAS.push({
 
 TEMAS.push({
   n: 9, slug: 'tema-9', titulo: 'Vision Transformers (ViT)', corto: 'Vision Transformers',
-  diap: 'Diapositivas 202 a 212', min: 30,
+  min: 30,
   intro: 'La arquitectura de los LLMs aplicada a imágenes. La imagen se lee como una frase y cada parche es una palabra.',
   pasos: [
     {
@@ -1135,11 +1135,11 @@ TEMAS.push({
       b: `<p>Más allá de clasificar, los Transformers marcan el estado del arte en varias áreas.</p>
 <ul>
 <li><b>Detección con {{detr|DETR}}</b>. Elimina la necesidad de {{nms|NMS}} (Non-Maximum Suppression).</li>
-<li><b>Segmentación panóptica</b>. Entiende toda la escena a nivel de píxel y de objeto a la vez.</li>
-<li><b>Multimodalidad</b>, como {{clip|CLIP}} o GPT-4o. Entienden imágenes y texto en el mismo espacio vectorial.</li>
+<li><b>{{segmentacion-panoptica|Segmentación panóptica}}</b>. Entiende toda la escena a nivel de píxel y de objeto a la vez.</li>
+<li><b>{{multimodal|Multimodalidad}}</b>, como {{clip|CLIP}} o GPT-4o. Entienden imágenes y texto en el mismo espacio vectorial.</li>
 <li><b>Generación de imágenes</b>. Son la base de los modelos de {{difusion|difusión}}, y Stable Diffusion usa bloques similares.</li>
 </ul>
-<p>Las diapositivas cierran con ejemplos de imágenes generadas por DALL·E, Stable Diffusion, Gemini (septiembre de 2024) y Nano Banana (marzo de 2026).</p>`,
+<p>Ejemplos de generadores de imágenes son DALL·E, Stable Diffusion, Gemini (septiembre de 2024) y Nano Banana (marzo de 2026).</p>`,
       check: { q: '¿Qué elimina DETR en la detección de objetos?', o: ['El dataset', 'La necesidad de Non-Maximum Suppression (NMS)', 'Las bounding boxes', 'El self-attention'], a: 1, e: 'DETR son Transformers que eliminan la necesidad de NMS.' }
     }
   ],
@@ -1154,7 +1154,7 @@ TEMAS.push({
 
 TEMAS.push({
   n: 10, slug: 'tema-10', titulo: 'Autoencoders y VAE', corto: 'Autoencoders',
-  diap: 'Diapositivas 213 a 238', min: 45,
+  min: 45,
   intro: 'Redes que comprimen y reconstruyen. El autoencoder tradicional y el variacional, que hace continuo el espacio latente para poder generar.',
   pasos: [
     {
@@ -1183,7 +1183,7 @@ TEMAS.push({
 <div class="fx big">z = μ + σ · ε &nbsp;&nbsp; con ε tomado de una normal</div>
 <p>Como ε es aleatorio, todos los puntos cercanos a la ubicación latente deben poder decodificarse en algo parecido a la entrada. El espacio queda obligado a ser continuo y dos puntos cercanos decodifican imágenes muy similares. Vuelve a la simulación anterior y cambia al modo VAE, o muestrea aquí.</p>`,
       sim: 'reparam',
-      ojo: 'La diapositiva 232 escribe z = μ + exp(log(σ²)) · ε. La forma habitual es z = μ + exp(½ log σ²) · ε, que es lo mismo que μ + σ · ε. Si te piden la fórmula, cualquiera de las formas con μ, σ y ε se entiende, pero la idea clave es que ε es aleatorio.',
+      ojo: 'A veces la fórmula aparece como z = μ + exp(log(σ²)) · ε. La forma habitual es z = μ + exp(½ log σ²) · ε, que es lo mismo que μ + σ · ε. Cualquiera de las formas con μ, σ y ε se entiende, pero la idea clave es que ε es aleatorio.',
       check: { q: '¿Qué dos vectores produce el encoder de un VAE?', o: ['Pesos y bias', 'Media (μ) y desviación estándar (σ)', 'Generador y discriminador', 'h_t y c_t'], a: 1, e: 'μ y σ, que juntos forman una distribución normal.' }
     },
     {
@@ -1194,7 +1194,7 @@ TEMAS.push({
 <li><b>Pérdida de reconstrucción.</b> Obliga a que la salida se parezca a la entrada. Se usa L2 o binary cross-entropy.</li>
 <li><b>Pérdida de regularización.</b> Ayuda a que el espacio latente esté bien formado y reduce el sobreajuste. Se usa la {{divergencia-kl|divergencia de Kullback-Leibler}}, que mide la diferencia entre dos distribuciones.</li>
 </ol>
-<p>El resumen de la diapositiva 238 dice que el VAE da una representación comprimida del mundo, que la reconstrucción permite aprendizaje no supervisado, que la reparametrización permite entrenar de extremo a extremo, que interpreta las variables latentes con perturbaciones y que permite generar ejemplos nuevos.</p>`,
+<p>En resumen, el VAE da una representación comprimida del mundo, que la reconstrucción permite aprendizaje no supervisado, que la reparametrización permite entrenar de extremo a extremo, que interpreta las variables latentes con perturbaciones y que permite generar ejemplos nuevos.</p>`,
       check: { q: '¿Qué mide la divergencia de Kullback-Leibler en la pérdida del VAE?', o: ['El error de reconstrucción píxel a píxel', 'La diferencia entre dos distribuciones', 'La exactitud de clasificación', 'La tasa de aprendizaje'], a: 1, e: 'Es la pérdida de regularización, mide la diferencia entre dos distribuciones.' }
     }
   ],
@@ -1357,13 +1357,34 @@ const GLOS = {
   'desviacion': [10, 'Desviación estándar σ', 'Qué tan dispersa es la distribución. En el VAE, cuánto se puede alejar el código del centro μ.'],
   'distribucion-normal': [10, 'Distribución normal', 'La campana de Gauss. La mayoría de valores cae cerca de la media y pocos lejos.'],
   'reparametrizacion': [10, 'Reparametrización', 'Escribir z = μ + σ·ε con ε aleatorio afuera de la red. Así se puede usar backpropagation y solo se aprenden μ y σ.'],
+  'kernel-pca': [2, 'Kernel PCA', 'PCA combinado con el truco del kernel. Reduce dimensiones aunque los datos tengan forma curva, donde el PCA normal falla. Familia: reducción de dimensionalidad (no supervisado).'],
+  'lle': [2, 'LLE (Locally Linear Embedding)', 'Reduce dimensiones mirando cada punto con sus vecinos más cercanos y conservando esa relación local. Sirve para "desenrollar" datos que están enrollados. Familia: reducción de dimensionalidad (no supervisado).'],
+  'apriori': [2, 'Apriori', 'Busca cosas que suelen aparecer juntas, como pan y leche en las compras. Empieza con los pares frecuentes y arma combinaciones más grandes. Familia: reglas de asociación (no supervisado).'],
+  'eclat': [2, 'Eclat', 'Hace lo mismo que Apriori, pero guarda para cada producto en qué compras aparece, y así cuenta más rápido. Familia: reglas de asociación (no supervisado).'],
+  'reglas-asociacion': [2, 'Reglas de asociación', 'Patrones del tipo "si pasa A, suele pasar B", como "quien compra pan también compra leche". Se descubren sin etiquetas.'],
+  'reduccion-dim': [2, 'Reducción de dimensionalidad', 'Quitar características y quedarse con lo importante, para entrenar más rápido o para dibujar los datos en 2D o 3D. Ejemplos: PCA, Kernel PCA, LLE, t-SNE.'],
+  'em': [2, 'Maximización de la expectativa (EM)', 'Clustering que supone que cada grupo es una campana (distribución normal) y va ajustando, con probabilidades, a qué grupo pertenece cada punto.'],
+  'knn': [2, 'k-NN (k vecinos más cercanos)', 'Clasifica un dato nuevo mirando sus k vecinos más cercanos y eligiendo la clase más común entre ellos. Es supervisado.'],
+  'predictor': [2, 'Predictor', 'Modelo que predice un número (regresión) a partir de los atributos, como el precio de un auto.'],
+  'naive-bayes': [1, 'Naive Bayes', 'Clasificador basado en probabilidades que supone que los atributos no dependen unos de otros. Es un clásico para filtrar spam.'],
+  'mineria-datos': [3, 'Minería de datos', 'Buscar patrones útiles escondidos en grandes cantidades de datos.'],
+  'distancia-maxima': [3, 'Distancia máxima (Chebyshev)', 'La mayor de las diferencias entre coordenadas. Entre (1, 2) y (4, 3) es 3, porque |1−4| = 3 es más grande que |2−3| = 1.'],
+  'minima-energia': [3, 'Mínima energía', 'Criterio de enlace avanzado basado en una medida estadística llamada distancia de energía. Para el examen basta con saber que es uno de los cuatro criterios.'],
+  'gini': [4, 'Gini (impureza)', 'Mide qué tan mezcladas están las clases en un nodo del árbol. 0 significa que todas las muestras son de la misma clase.'],
+  'dicotomico': [4, 'Dicotómico', 'Que solo tiene dos opciones posibles, como sí o no, 0 o 1.'],
+  'regularizacion': [5, 'Regularización', 'Técnicas que evitan que el modelo se sobreajuste, como dropout o penalizar pesos muy grandes.'],
+  'word-embeddings': [5, 'Word embeddings', 'Representar cada palabra como un vector de números, de modo que palabras de significado parecido queden cerca.'],
+  'data-augmentation': [5, 'Aumento de datos (data augmentation)', 'Crear más ejemplos de entrenamiento modificando los que ya hay: girar, recortar, voltear o cambiar el brillo de una foto.'],
+  'pln': [8, 'PLN (procesamiento de lenguaje natural)', 'Área que enseña a las computadoras a entender y producir lenguaje humano: traducir, resumir, responder preguntas.'],
+  'segmentacion-panoptica': [9, 'Segmentación panóptica', 'Etiquetar cada píxel de la imagen con su clase (cielo, calle) y además separar cada objeto individual (auto 1, auto 2).'],
+  'multimodal': [9, 'Multimodal', 'Un modelo que entiende varios tipos de datos a la vez, por ejemplo imágenes y texto.'],
   'divergencia-kl': [10, 'Divergencia de Kullback-Leibler', 'Medida de qué tan distintas son dos distribuciones. En el VAE empuja el espacio latente hacia una normal ordenada.']
 };
 
 /* Preguntas extra (además de las preguntas de cada paso) */
 const EXTRA = [
   [1, '¿Quién definió el ML como "el campo que da a las computadoras la habilidad de aprender sin ser explícitamente programadas"?', ['Tom Mitchell', 'Arthur Samuel', 'Aurélien Géron', 'Frank Rosenblatt'], 1, 'Arthur Samuel, 1959.'],
-  [1, 'Un descriptor es...', ['Una etiqueta de texto', 'Un arreglo multidimensional donde cada dimensión describe el mismo atributo para todas las instancias', 'El nombre del algoritmo', 'Un conjunto de imágenes'], 1, 'Así lo define la diapositiva 14.'],
+  [1, 'Un descriptor es...', ['Una etiqueta de texto', 'Un arreglo multidimensional donde cada dimensión describe el mismo atributo para todas las instancias', 'El nombre del algoritmo', 'Un conjunto de imágenes'], 1, 'Cada dimensión significa lo mismo para todas las instancias, por ejemplo [altura, peso, color].'],
   [1, 'Un descriptor binario está formado por...', ['Palabras', 'Probabilidades por concepto', 'Unos y ceros que indican presencia o ausencia de un atributo', 'Números reales cualesquiera'], 2, 'Binario: 1 presente, 0 ausente.'],
   [1, '¿Para qué sirve el set de validación?', ['Para entrenar el modelo', 'Para ajustar los parámetros', 'Para la evaluación final', 'Para etiquetar datos'], 1, 'Training entrena, validation ajusta parámetros, test evalúa.'],
   [1, 'Un modelo de detección de fraude marca muchas compras normales como fraude. ¿Qué métrica está baja?', ['Recall', 'Precision', 'Accuracy, solo esa', 'Ninguna'], 1, 'Muchos FP bajan la precision, que es TP/(TP+FP). En fraude se prioriza la precision.'],
@@ -1371,51 +1392,51 @@ const EXTRA = [
   [1, 'TP=40, FP=10, FN=20, TN=30. ¿Cuál es la precision?', ['0.67', '0.80', '0.70', '0.75'], 1, '40/(40+10) = 0.80.'],
   [1, 'TP=40, FP=10, FN=20, TN=30. ¿Cuál es el recall?', ['0.80', '0.67', '0.75', '0.57'], 1, '40/(40+20) = 0.67.'],
   [1, '¿Cuándo es útil la exactitud (accuracy)?', ['Cuando las clases están muy desbalanceadas', 'Cuando las clases están balanceadas y el costo de los errores es similar', 'Solo en regresión', 'Nunca'], 1, 'Con clases desbalanceadas un modelo que siempre dice la clase mayoritaria parece bueno.'],
-  [1, 'En el espacio ROC, un clasificador en el triángulo inferior derecho...', ['Es el mejor posible', 'Se comporta peor que la elección aleatoria', 'Es aleatorio', 'Tiene FPR = 0'], 1, 'Diapositiva 46.'],
+  [1, 'En el espacio ROC, un clasificador en el triángulo inferior derecho...', ['Es el mejor posible', 'Se comporta peor que la elección aleatoria', 'Es aleatorio', 'Tiene FPR = 0'], 1, 'Ahí la TPR es menor que la FPR. Si inviertes sus respuestas, pasa arriba de la diagonal.'],
   [1, '¿Cuál es el primer paso de un proyecto de ML según Géron?', ['Obtener los datos', 'Mirar la imagen completa', 'Seleccionar un modelo', 'Lanzar el sistema'], 1, 'Mirar la imagen completa (el panorama general).'],
-  [2, 'En aprendizaje supervisado, la solución deseada para cada instancia se llama...', ['Política', 'Etiqueta', 'Centroide', 'Kernel'], 1, 'Diapositiva 57.'],
+  [2, 'En aprendizaje supervisado, la solución deseada para cada instancia se llama...', ['Política', 'Etiqueta', 'Centroide', 'Kernel'], 1, 'La etiqueta es la respuesta correcta que acompaña a cada ejemplo.'],
   [2, 'k-Nearest Neighbors es un algoritmo...', ['No supervisado', 'Supervisado', 'Por refuerzo', 'Generativo'], 1, 'Está en la lista de sistemas supervisados más importantes.'],
   [2, 't-SNE y LLE pertenecen a...', ['Reglas de asociación', 'Reducción y visualización de la dimensionalidad', 'Clasificación', 'Refuerzo'], 1, 'Junto con PCA y Kernel PCA.'],
   [2, 'Apriori y Eclat sirven para...', ['Aprendizaje basado en reglas de asociación', 'Clustering jerárquico', 'Regresión', 'Detección de poses'], 0, 'Son algoritmos de reglas de asociación.'],
   [2, 'Un programa aprende a jugar ajedrez jugando millones de partidas y recibiendo +1 al ganar y −1 al perder. Es...', ['Supervisado', 'No supervisado', 'Por refuerzo', 'Semi-supervisado'], 2, 'Recompensas y penalizaciones: refuerzo.'],
   [3, 'Divisivo es un enfoque...', ['Ascendente', 'Descendente', 'Aleatorio', 'Supervisado'], 1, 'Todas las observaciones empiezan en un grupo y se divide.'],
-  [3, '¿Cuál NO es una métrica entre elementos de las diapositivas?', ['Manhattan', 'Mahalanobis', 'Similitud coseno', 'Softmax'], 3, 'Softmax es una capa de salida.'],
-  [3, 'En k-means, el paso 2 genera una partición que representa...', ['Un dendrograma', 'El diagrama de Voronoi de los centroides', 'Una matriz de confusión', 'Un árbol de decisión'], 1, 'Diapositiva 82.'],
+  [3, '¿Cuál NO es una métrica de distancia entre elementos?', ['Manhattan', 'Mahalanobis', 'Similitud coseno', 'Softmax'], 3, 'Softmax es una capa de salida.'],
+  [3, 'En k-means, el paso 2 genera una partición que representa...', ['Un dendrograma', 'El diagrama de Voronoi de los centroides', 'Una matriz de confusión', 'Un árbol de decisión'], 1, 'Cada región contiene los puntos más cercanos a un centroide.'],
   [3, 'K-means es un método de aprendizaje...', ['Supervisado', 'No supervisado', 'Por refuerzo', 'Semi-supervisado'], 1, 'Agrupa sin etiquetas.'],
-  [4, 'La regresión logística suele usar la función...', ['ReLU', 'Sigmoide', 'Softmax de 10 salidas', 'Escalón'], 1, 'Diapositiva 87.'],
-  [4, '¿Cuál NO es un elemento de un árbol de decisión según la diapositiva 91?', ['Nodo', 'Flechas', 'Etiquetas', 'Kernel'], 3, 'Los elementos son nodo, vectores de números, flechas y etiquetas.'],
-  [4, 'En el bagging, cada modelo se entrena con...', ['Todo el dataset', 'Una parte del set de entrenamiento elegida al azar', 'Solo el set de prueba', 'Los errores del modelo anterior'], 1, 'Diapositiva 96.'],
-  [4, 'Las SVM son adecuadas para datasets complejos de tamaño...', ['Gigante', 'Pequeño o mediano', 'Solo de imágenes', 'Solo de texto'], 1, 'Diapositiva 98.'],
-  [4, 'El kernel RBF agrega características usando...', ['Polinomios de grado alto', 'Una función de similitud con un punto de referencia', 'Convoluciones', 'Árboles'], 1, 'Diapositiva 108.'],
+  [4, 'La regresión logística suele usar la función...', ['ReLU', 'Sigmoide', 'Softmax de 10 salidas', 'Escalón'], 1, 'La sigmoide convierte θᵀ·x en una probabilidad entre 0 y 1.'],
+  [4, '¿Cuál NO es un elemento de un árbol de decisión?', ['Nodo', 'Flechas', 'Etiquetas', 'Kernel'], 3, 'Los elementos son nodo, vectores de números, flechas y etiquetas.'],
+  [4, 'En el bagging, cada modelo se entrena con...', ['Todo el dataset', 'Una parte del set de entrenamiento elegida al azar', 'Solo el set de prueba', 'Los errores del modelo anterior'], 1, 'Cada árbol ve una muestra al azar con reemplazo, por eso se equivocan de formas distintas.'],
+  [4, 'Las SVM son adecuadas para datasets complejos de tamaño...', ['Gigante', 'Pequeño o mediano', 'Solo de imágenes', 'Solo de texto'], 1, 'Con datasets enormes el entrenamiento de una SVM se vuelve muy lento.'],
+  [4, 'El kernel RBF agrega características usando...', ['Polinomios de grado alto', 'Una función de similitud con un punto de referencia', 'Convoluciones', 'Árboles'], 1, 'Mide qué tan parecida es cada instancia a un punto de referencia (landmark).'],
   [4, '¿Quién diseñó el perceptrón y cuándo?', ['Goodfellow, 2014', 'Rosenblatt, 1957', 'Samuel, 1959', 'Mitchell, 1997'], 1, 'Frank Rosenblatt, 1957.'],
   [4, 'La neurona bias siempre genera como salida...', ['0', '1', '−1', 'El valor de la entrada'], 1, 'x₀ = 1.'],
   [4, '¿Qué limitación tiene una sola capa de perceptrones?', ['Solo resuelve problemas linealmente separables', 'No puede usar bias', 'Solo trabaja con imágenes', 'No tiene pesos'], 0, 'Por eso aparece el MLP.'],
   [4, 'La función de pérdida...', ['Elige la tasa de aprendizaje', 'Mide cuánto se aleja el resultado del esperado', 'Divide la imagen en parches', 'Agrupa los datos'], 1, 'Su valor lo usa backpropagation para optimizar la red.'],
-  [4, 'El gradiente de cada neurona es...', ['El número de capas', 'La derivada parcial de la función de costo con respecto a los pesos', 'El bias', 'La salida de softmax'], 1, 'Diapositiva 127.'],
-  [5, 'Según la diapositiva 133, ¿cuál de estos pertenece a Deep Learning?', ['SVM', 'k-means', 'CNN', 'PCA'], 2, 'SVM, k-NN, PCA y k-means son ML clásico. CNN, RNN, ANN y YOLO son DL.'],
-  [5, 'GANs, VAEs y Transformers aparecen en la diapositiva 133 dentro de...', ['ML clásico', 'IA generativa', 'Razonamiento automático', 'Representación de conocimiento'], 1, 'La IA generativa aprovecha el DL para generar resultados realistas.'],
+  [4, 'El gradiente de cada neurona es...', ['El número de capas', 'La derivada parcial de la función de costo con respecto a los pesos', 'El bias', 'La salida de softmax'], 1, 'Indica cuánto cambia el error si cambias ese peso.'],
+  [5, '¿Cuál de estos pertenece a Deep Learning?', ['SVM', 'k-means', 'CNN', 'PCA'], 2, 'SVM, k-NN, PCA y k-means son ML clásico. CNN, RNN, ANN y YOLO son DL.'],
+  [5, 'GANs, VAEs y Transformers pertenecen a...', ['ML clásico', 'IA generativa', 'Razonamiento automático', 'Representación de conocimiento'], 1, 'La IA generativa aprovecha el DL para generar resultados realistas.'],
   [5, 'El primer requerimiento para entrenar un modelo de DL es...', ['Una base de datos muy cuantiosa', 'Un árbol de decisión', 'Etiquetas en texto', 'Un kernel RBF'], 0, 'Por eso importa el Big Data.'],
-  [6, 'Normalmente, ¿cuál es la primera capa de una CNN?', ['Softmax', 'Convolucional', 'Totalmente conectada', 'Pooling'], 1, 'Diapositiva 143.'],
+  [6, 'Normalmente, ¿cuál es la primera capa de una CNN?', ['Softmax', 'Convolucional', 'Totalmente conectada', 'Pooling'], 1, 'La convolución es la que primero recibe la imagen y extrae características.'],
   [6, 'La salida de aplicar un filtro a una imagen se llama...', ['Bounding box', 'Mapa de activación', 'Espacio latente', 'Política'], 1, 'Un mapa por filtro.'],
-  [6, 'Las capas de pooling actúan como...', ['Un procedimiento de muestreo', 'Un generador', 'Un clasificador final', 'Una memoria'], 0, 'Diapositiva 148.'],
+  [6, 'Las capas de pooling actúan como...', ['Un procedimiento de muestreo', 'Un generador', 'Un clasificador final', 'Una memoria'], 0, 'Reducen cada mapa de activación quedándose con un valor por ventana.'],
   [6, '¿Qué framework dejó de recibir actualizaciones en 2017?', ['TensorFlow', 'Theano', 'PyTorch', 'JAX'], 1, 'Por decisión de sus desarrolladores.'],
-  [6, 'Caffe2 hoy forma parte de...', ['TensorFlow', 'PyTorch', 'CNTK', 'ONNX'], 1, 'Diapositiva 153.'],
-  [6, 'La arquitectura de una R-CNN se compone de...', ['Generador y discriminador', 'Region Proposal Network y una CNN', 'Encoder y decoder', 'Input, forget y output gate'], 1, 'Diapositiva 155.'],
+  [6, 'Caffe2 hoy forma parte de...', ['TensorFlow', 'PyTorch', 'CNTK', 'ONNX'], 1, 'Caffe y Caffe2 nacieron en Berkeley y luego Caffe2 se integró a PyTorch.'],
+  [6, 'La arquitectura de una R-CNN se compone de...', ['Generador y discriminador', 'Region Proposal Network y una CNN', 'Encoder y decoder', 'Input, forget y output gate'], 1, 'La RPN propone regiones y la CNN clasifica cada una.'],
   [7, 'Un modelo generativo...', ['Solo clasifica', 'Describe cómo se genera un dataset en términos probabilísticos y permite generar datos nuevos', 'Agrupa sin etiquetas', 'Mide distancias'], 1, 'Definición de Foster (2019).'],
-  [7, 'La red discriminativa de una GAN...', ['Genera imágenes desde ruido', 'Diferencia entre datos originales y candidatos producidos por el generador', 'Reduce la resolución', 'Elimina el NMS'], 1, 'Diapositiva 169.'],
+  [7, 'La red discriminativa de una GAN...', ['Genera imágenes desde ruido', 'Diferencia entre datos originales y candidatos producidos por el generador', 'Reduce la resolución', 'Elimina el NMS'], 1, 'Su trabajo es decir si cada imagen es real o la fabricó el generador.'],
   [7, 'Pix2Pix hace...', ['Superresolución', 'Traducción imagen a imagen', 'Texto a imagen', 'Detección de pose'], 1, 'Isola y otros, 2018.'],
   [7, 'ProGAN se caracteriza por...', ['Entrenar inicialmente con imágenes de baja resolución e ir creciendo', 'Usar solo texto', 'No tener discriminador', 'Ser un VAE'], 0, 'Karras y otros, 2018.'],
-  [8, '¿En qué se diferencia el flujo de una CNN del de una RNN?', ['La CNN tiene conexiones hacia atrás', 'La CNN fluye en una sola dirección y la RNN tiene conexiones que apuntan hacia atrás', 'No hay diferencia', 'La RNN no tiene pesos'], 1, 'Diapositiva 185.'],
+  [8, '¿En qué se diferencia el flujo de una CNN del de una RNN?', ['La CNN tiene conexiones hacia atrás', 'La CNN fluye en una sola dirección y la RNN tiene conexiones que apuntan hacia atrás', 'No hay diferencia', 'La RNN no tiene pesos'], 1, 'Esas conexiones hacia atrás son las que le dan memoria a la RNN.'],
   [8, 'h_t = f(h_(t−1), x_t) describe...', ['El estado de una célula de memoria', 'La sigmoide', 'El max pooling', 'La divergencia KL'], 0, 'El estado depende del estado anterior y la entrada actual.'],
   [8, 'Una red que recibe una imagen y genera una frase que la describe es...', ['Secuencia a vector', 'Vector a secuencia', 'Secuencia a secuencia', 'Vector a vector'], 1, 'Entra un vector (la imagen codificada) y sale una secuencia de palabras.'],
   [8, 'La traducción automática con encoder y decoder es...', ['Secuencia a vector', 'Secuencia a secuencia desfasada', 'Vector a secuencia', 'Clustering'], 1, 'El encoder lee toda la frase y luego el decoder escribe la traducción.'],
-  [8, 'Las CRNN se suelen usar para...', ['Predecir el siguiente frame en una secuencia de imágenes', 'Agrupar clientes', 'Calcular la especificidad', 'Hacer bagging'], 0, 'Diapositiva 196.'],
+  [8, 'Las CRNN se suelen usar para...', ['Predecir el siguiente frame en una secuencia de imágenes', 'Agrupar clientes', 'Calcular la especificidad', 'Hacer bagging'], 0, 'Aplican convolución a cada frame y recurrencia a lo largo del tiempo.'],
   [9, '¿Cuál es el primer paso del pipeline de un ViT?', ['CLS token', 'Patch embedding', 'Positional encoding', 'Softmax'], 1, 'Dividir en parches (por ejemplo 16×16) y convertirlos en vectores.'],
   [9, '¿Para qué sirve el positional encoding?', ['Para que el modelo sepa dónde estaba cada parche', 'Para quitar ruido', 'Para reducir la imagen', 'Para etiquetar'], 0, 'Sin él, el ViT no sabría el orden espacial de los parches.'],
   [9, '¿Qué resume toda la información para la salida final en un ViT?', ['El CLS token', 'El primer parche', 'El kernel', 'El bias'], 0, 'Un vector especial que se agrega a la secuencia.'],
   [9, 'Las capas del encoder del ViT usan...', ['Max pooling', 'Multi-head self-attention', 'Convoluciones 3×3', 'Árboles de decisión'], 1, 'Analizan la relación global entre todos los parches.'],
-  [10, 'Los autoencoders se clasifican como algoritmos...', ['Generativos, igual que las GANs', 'De clasificación supervisada', 'De refuerzo', 'De reglas de asociación'], 0, 'Diapositiva 213.'],
-  [10, 'La función de pérdida de un autoencoder tradicional...', ['Usa etiquetas de clase', 'No usa ninguna etiqueta, compara entrada y salida', 'Usa recompensas', 'Usa el NMS'], 1, 'Diapositivas 220 y 221.'],
+  [10, 'Los autoencoders se clasifican como algoritmos...', ['Generativos, igual que las GANs', 'De clasificación supervisada', 'De refuerzo', 'De reglas de asociación'], 0, 'Aprenden una distribución y pueden generar datos nuevos.'],
+  [10, 'La función de pérdida de un autoencoder tradicional...', ['Usa etiquetas de clase', 'No usa ninguna etiqueta, compara entrada y salida', 'Usa recompensas', 'Usa el NMS'], 1, 'La pérdida mide la diferencia entre la entrada x y la reconstrucción x̂.'],
   [10, 'En un VAE, ¿por qué el espacio latente queda continuo?', ['Porque ε es aleatorio y obliga a que los puntos cercanos decodifiquen algo parecido', 'Porque usa max pooling', 'Porque no tiene encoder', 'Porque tiene muchas etiquetas'], 0, 'La estocasticidad obliga a codificar salidas válidas en todos los puntos.'],
   [10, 'La pérdida de reconstrucción del VAE suele ser...', ['Divergencia KL', 'L2 o binary cross-entropy', 'Accuracy', 'F1'], 1, 'La KL es la de regularización.']
 ];
@@ -2876,7 +2897,7 @@ SIMS.gan = root => {
 };
 
 SIMS.ganapps = root => {
-  const A = [['SRGAN', 'Aumenta la resolución de una imagen borrosa.'], ['Generación interactiva', 'Crea imágenes a partir de trazos que hace el usuario.'], ['Pix2Pix', 'Traduce una imagen a otra con pares de ejemplo, como un boceto a una foto.'], ['SAGAN', 'Genera usando mapas de atención (self-attention).'], ['CycleGAN', 'Traduce entre dos estilos sin pares de ejemplo, como caballo a cebra.'], ['Texto a imagen', 'Crea una imagen a partir de una descripción escrita.'], ['ProGAN', 'Empieza entrenando con baja resolución y va creciendo.'], ['BigGAN ("BiGAN" en la diapositiva)', 'Genera imágenes de alta resolución entrenando a gran escala.'], ['StyleGAN', 'Controla el estilo de la imagen, famosa por rostros realistas.']];
+  const A = [['SRGAN', 'Aumenta la resolución de una imagen borrosa.'], ['Generación interactiva', 'Crea imágenes a partir de trazos que hace el usuario.'], ['Pix2Pix', 'Traduce una imagen a otra con pares de ejemplo, como un boceto a una foto.'], ['SAGAN', 'Genera usando mapas de atención (self-attention).'], ['CycleGAN', 'Traduce entre dos estilos sin pares de ejemplo, como caballo a cebra.'], ['Texto a imagen', 'Crea una imagen a partir de una descripción escrita.'], ['ProGAN', 'Empieza entrenando con baja resolución y va creciendo.'], ['BigGAN (también escrita BiGAN)', 'Genera imágenes de alta resolución entrenando a gran escala.'], ['StyleGAN', 'Controla el estilo de la imagen, famosa por rostros realistas.']];
   const L = el('div', { class: 'mcol' }), R = el('div', { class: 'mcol' }), ro = readout('Toca un nombre y luego su descripción.');
   let sel = null, done = 0;
   const reset = () => {
@@ -3296,7 +3317,7 @@ function mcq(q, onDone, opts) {
   const ord = opts && opts.keep ? q.o.map((_, i) => i) : shuffle(q.o.map((_, i) => i));
   const fb = el('div', { class: 'fb', 'aria-live': 'polite' });
   w.append(el('p', { class: 'mq' }, q.q));
-  w.append(qmat(q));
+  if (q.mat) w.append(qmat(q));
   const list = el('div', { class: 'opts' });
   let done = false;
   ord.forEach((i, k) => list.append(el('button', {
@@ -3333,7 +3354,7 @@ function vTema(n) {
   if (!ST.seen[t.n]) { ST.seen[t.n] = 1; save(); }
   let shown = seen;
   const head = el('header', { class: 'th' },
-    el('p', { class: 'kick' }, 'Tema ' + t.n + ' de 10 · ' + t.diap + ' · unos ' + t.min + ' minutos'),
+    el('p', { class: 'kick' }, 'Tema ' + t.n + ' de 10 · unos ' + t.min + ' minutos'),
     el('h1', null, t.titulo), el('p', { class: 'lead' }, t.intro));
   const bar = el('div', { class: 'pbar', role: 'progressbar', 'aria-label': 'Avance del tema', 'aria-valuemin': 0, 'aria-valuemax': t.pasos.length }, el('i'));
   const updBar = () => { bar.firstChild.style.transform = 'scaleX(' + (Math.min(shown, t.pasos.length) / t.pasos.length) + ')'; bar.setAttribute('aria-valuenow', shown); };
@@ -3399,7 +3420,7 @@ function vInicio() {
   const txtc = el('div', { class: 'htxt' },
     el('p', { class: 'kick' }, 'Tópicos Especiales I · Visión Artificial · Módulo III'),
     el('h1', null, 'Aprende el Módulo III desde cero'),
-    el('p', { class: 'lead' }, 'Diez temas en el orden de las diapositivas. Cada paso explica una idea en palabras sencillas, te deja moverla con tus manos y te pregunta si la entendiste. Las palabras subrayadas explican su significado al pasar el cursor o al tocarlas.'),
+    el('p', { class: 'lead' }, 'Diez temas en el orden del curso. Cada paso explica una idea en palabras sencillas, te deja moverla con tus manos y te pregunta si la entendiste. Las palabras subrayadas explican su significado al pasar el cursor o al tocarlas.'),
     row(next ? el('a', { class: 'b p big', href: '#' + next.slug }, (ST.seen[next.n] ? 'Continuar con el Tema ' : 'Empezar con el Tema ') + next.n) : el('a', { class: 'b p big', href: '#simulacro' }, 'Hacer el simulacro'), el('a', { class: 'b big', href: '#practica' }, 'Practicar preguntas')));
   hero.append(txtc, mapa());
   const plan = el('section', { class: 'plan' }, el('h2', null, 'Plan para tus días antes del semestral'));
@@ -3416,7 +3437,7 @@ function vInicio() {
       el('div', null, el('b', null, 'Lecciones por pasos'), el('p', null, 'Un paso a la vez. Lee, juega con la simulación y responde la pregunta. Al final de cada tema hay un resumen.')),
       el('div', null, el('b', null, 'Glosario a mano'), el('p', { html: 'Cuando veas una palabra así, ' + gl('{{kernel}}') + ', pasa el cursor o tócala.' })),
       el('div', null, el('b', null, 'Práctica para el examen'), el('p', null, 'Selección múltiple con explicación, un simulacro de 20 preguntas y Redacta para escribir párrafos como en el examen.')),
-      el('div', null, el('b', null, 'Trampas marcadas'), el('p', null, 'Los recuadros "Trampa del examen" avisan de confusiones típicas y de errores en las diapositivas.'))));
+      el('div', null, el('b', null, 'Trampas marcadas'), el('p', null, 'Los recuadros "Trampa del examen" avisan de confusiones típicas que suelen caer en el examen.'))));
   main.append(hero, plan, how);
 }
 function mapa() {
@@ -3474,7 +3495,7 @@ function vPractica() {
     box.append(el('p', { class: 'qt' }, 'Tema ' + q.t + ' · ' + TEMAS[q.t - 1].corto),
       mcq(q, ok => { PR.n++; if (ok) PR.ok++; ST.q[q.id] = ok ? 1 : 0; save(); if (ok) APP.xp(5); nb.hidden = false; nb.focus(); cnt.textContent = 'En esta sesión: ' + PR.ok + ' de ' + PR.n + ' correctas'; }), row(nb));
   };
-  main.append(el('header', { class: 'th' }, el('p', { class: 'kick' }, 'Practicar'), el('h1', null, 'Preguntas de selección múltiple'), el('p', { class: 'lead' }, BANK.length + ' preguntas sacadas de las diapositivas, cada una con su explicación. Las que falles quedan guardadas para repasarlas.')),
+  main.append(el('header', { class: 'th' }, el('p', { class: 'kick' }, 'Practicar'), el('h1', null, 'Preguntas de selección múltiple'), el('p', { class: 'lead' }, BANK.length + ' preguntas del módulo, cada una con su explicación. Las que falles quedan guardadas para repasarlas.')),
     seg(['Todas las preguntas', 'Repasar mis fallos'], PR.mode, i => { PR.mode = i; nextQ(); }, 'Modo'), chips(PR.filt, nextQ), cnt, box);
   nextQ();
 }
@@ -3499,7 +3520,7 @@ function vSimulacro() {
       ord.forEach((k, j) => list.append(el('button', { type: 'button', class: 'opt' + (ans[i] === k ? ' pick' : ''), 'aria-pressed': String(ans[i] === k), onclick: () => { ans[i] = k; show(); } }, el('span', { class: 'k' }, String.fromCharCode(65 + j)), el('span', null, q.o[k]))));
       const dots = el('div', { class: 'sdots' }, Q.map((_, j) => el('button', { type: 'button', class: (j === i ? 'cur ' : '') + (ans[j] != null ? 'done' : ''), 'aria-label': 'Pregunta ' + (j + 1), onclick: () => { i = j; show(); } }, String(j + 1))));
       const err = el('p', { class: 'err', 'aria-live': 'polite' });
-      box.append(el('div', { class: 'shead' }, el('b', null, 'Pregunta ' + (i + 1) + ' de ' + Q.length), clock), dots, el('p', { class: 'mq' }, q.q), qmat(q), list,
+      box.append(el('div', { class: 'shead' }, el('b', null, 'Pregunta ' + (i + 1) + ' de ' + Q.length), clock), dots, el('p', { class: 'mq' }, q.q), qmat(q) || [], list,
         row(i > 0 ? btn('Anterior', () => { i--; show(); }) : null, i < Q.length - 1 ? btn('Siguiente', () => { i++; show(); }, 'p') : null,
           btn('Terminar y ver resultado', () => { const left = ans.filter(a => a == null).length; if (left && !err.textContent) { err.textContent = 'Te faltan ' + left + ' preguntas. Presiona otra vez para terminar de todos modos.'; return; } end(); }, i === Q.length - 1 ? 'p' : '')), err);
     };

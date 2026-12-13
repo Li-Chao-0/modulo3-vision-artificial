@@ -12,11 +12,3 @@ App interactiva para estudiar desde cero el Módulo III del curso de Visión Art
 - Preguntas de selección múltiple, un simulacro de 20 preguntas, ejercicios para redactar y flashcards.
 
 No necesitas cuenta. Tu progreso se guarda solo en tu navegador.
-
-## Aviso
-
-Es material de estudio no oficial, hecho por un estudiante. Sigue el contenido del módulo, pero no reemplaza las diapositivas ni las clases. Si encuentras un error, abre un issue.
-
-## Cómo está hecho
-
-Todo está en un solo archivo, `index.html`. GitHub Pages lo publica directamente desde la rama `main`.

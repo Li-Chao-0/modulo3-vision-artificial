@@ -272,7 +272,8 @@ a{color:var(--blue)}
 .bar{height:12px;background:#F0E4D6;border-radius:99px;overflow:hidden}
 .bar i{display:block;height:100%;width:100%;background:var(--blue);border-radius:99px;transform-origin:left center;transition:transform .35s var(--ease)}
 .mrow b{font-variant-numeric:tabular-nums;text-align:right}
-.iris{min-width:0!important}
+.iris,.qmat{min-width:0!important}
+.qmat td{text-align:center!important;font-weight:700;min-width:80px}.qmat td.ok{background:var(--greenS)}.qmat td.bad{background:var(--amberS)}
 .iris td{text-align:center!important;font-size:20px;font-weight:700;cursor:pointer;min-width:90px}
 .iris td.ok{background:var(--greenS)}.iris td.bad{background:var(--amberS)}
 .iris td:focus-visible{outline-offset:-3px}
@@ -630,7 +631,7 @@ TEMAS.push({
 <p>Este es el ejemplo de la diapositiva 48 con el dataset Iris. Pasa el cursor o toca cada celda.</p>`,
       sim: 'iris',
       ojo: 'En la diapositiva las filas (eje vertical) son la clase verdadera y las columnas (eje horizontal) la predicha. Hay libros que lo hacen al revés, así que siempre lee los ejes.',
-      check: { q: 'En la matriz de Iris, ¿qué significa el 1 fuera de la diagonal?', o: ['Una virginica se predijo como setosa', 'Una versicolor se predijo como virginica', 'Hay una sola setosa', 'El modelo acertó una vez'], a: 1, e: 'Está en la fila versicolor (verdadera) y la columna virginica (predicha).' }
+      check: { q: 'En la matriz de Iris, ¿qué significa el 1 fuera de la diagonal?', mat: [['Real ↓  Predicha →', 'setosa', 'versicolor', 'virginica'], ['setosa', 13, 0, 0], ['versicolor', 0, 15, 1], ['virginica', 0, 0, 9]], o: ['Una virginica se predijo como setosa', 'Una versicolor se predijo como virginica', 'Hay una sola setosa', 'El modelo acertó una vez'], a: 1, e: 'Está en la fila versicolor (verdadera) y la columna virginica (predicha).' }
     },
     {
       h: 'Un proyecto de ML y sus herramientas',
@@ -3289,11 +3290,13 @@ function side() {
 const mark = () => { const r = location.hash.slice(1) || 'inicio'; document.querySelectorAll('#side a').forEach(a => a.toggleAttribute('aria-current', a.dataset.r === r)); };
 
 /* Pregunta de opción múltiple reutilizable */
+const qmat = q => q.mat ? el('div', { class: 'tabla' }, el('table', { class: 'qmat' }, q.mat.map((r, i) => el('tr', null, r.map((c, j) => el(i && j ? 'td' : 'th', { class: i && j ? (i === j ? 'ok' : c ? 'bad' : '') : '' }, String(c))))))) : null;
 function mcq(q, onDone, opts) {
   const w = el('div', { class: 'mcq' });
   const ord = opts && opts.keep ? q.o.map((_, i) => i) : shuffle(q.o.map((_, i) => i));
   const fb = el('div', { class: 'fb', 'aria-live': 'polite' });
   w.append(el('p', { class: 'mq' }, q.q));
+  w.append(qmat(q));
   const list = el('div', { class: 'opts' });
   let done = false;
   ord.forEach((i, k) => list.append(el('button', {
@@ -3496,7 +3499,7 @@ function vSimulacro() {
       ord.forEach((k, j) => list.append(el('button', { type: 'button', class: 'opt' + (ans[i] === k ? ' pick' : ''), 'aria-pressed': String(ans[i] === k), onclick: () => { ans[i] = k; show(); } }, el('span', { class: 'k' }, String.fromCharCode(65 + j)), el('span', null, q.o[k]))));
       const dots = el('div', { class: 'sdots' }, Q.map((_, j) => el('button', { type: 'button', class: (j === i ? 'cur ' : '') + (ans[j] != null ? 'done' : ''), 'aria-label': 'Pregunta ' + (j + 1), onclick: () => { i = j; show(); } }, String(j + 1))));
       const err = el('p', { class: 'err', 'aria-live': 'polite' });
-      box.append(el('div', { class: 'shead' }, el('b', null, 'Pregunta ' + (i + 1) + ' de ' + Q.length), clock), dots, el('p', { class: 'mq' }, q.q), list,
+      box.append(el('div', { class: 'shead' }, el('b', null, 'Pregunta ' + (i + 1) + ' de ' + Q.length), clock), dots, el('p', { class: 'mq' }, q.q), qmat(q), list,
         row(i > 0 ? btn('Anterior', () => { i--; show(); }) : null, i < Q.length - 1 ? btn('Siguiente', () => { i++; show(); }, 'p') : null,
           btn('Terminar y ver resultado', () => { const left = ans.filter(a => a == null).length; if (left && !err.textContent) { err.textContent = 'Te faltan ' + left + ' preguntas. Presiona otra vez para terminar de todos modos.'; return; } end(); }, i === Q.length - 1 ? 'p' : '')), err);
     };
@@ -3510,7 +3513,7 @@ function vSimulacro() {
       box.append(el('div', { class: 'score' }, el('b', null, ok + ' de ' + Q.length), el('span', null, ok >= 16 ? 'Muy bien. Repasa los fallos y estás listo.' : ok >= 12 ? 'Vas bien. Repasa los temas con barras cortas.' : 'Todavía hay temas flojos. Vuelve a las lecciones de las barras cortas.')),
         el('div', { class: 'byt' }, Object.keys(bt).sort((a, b) => a - b).map(t => el('div', { class: 'mrow' }, el('span', null, 'Tema ' + t), el('span', { class: 'bar' }, el('i', { style: `transform:scaleX(${bt[t][0] / bt[t][1]})` })), el('b', null, bt[t][0] + '/' + bt[t][1])))),
         el('h2', null, 'Revisión'),
-        el('ol', { class: 'rev' }, Q.map((q, j) => el('li', { class: ans[j] === q.a ? 'ok' : 'no' }, el('p', { class: 'mq' }, q.q), el('p', null, (ans[j] === q.a ? 'Correcto: ' : 'Tu respuesta: ' + (ans[j] != null ? q.o[ans[j]] : 'sin responder') + '. Correcta: ') + q.o[q.a] + '.'), el('p', { class: 'note' }, q.e)))),
+        el('ol', { class: 'rev' }, Q.map((q, j) => el('li', { class: ans[j] === q.a ? 'ok' : 'no' }, el('p', { class: 'mq' }, q.q), qmat(q), el('p', null, (ans[j] === q.a ? 'Correcto: ' : 'Tu respuesta: ' + (ans[j] != null ? q.o[ans[j]] : 'sin responder') + '. Correcta: ') + q.o[q.a] + '.'), el('p', { class: 'note' }, q.e)))),
         row(btn('Otro simulacro', start, 'p'), el('a', { class: 'b', href: '#practica', onclick: () => { PR.mode = 1; } }, 'Repasar mis fallos')));
       box.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
     };

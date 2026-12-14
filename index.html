@@ -6,7 +6,7 @@
 <title>Módulo III · Machine Learning en Visión Artificial</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=STIX+Two+Text:ital@0;1&display=swap">
 <style>
 :root{color-scheme:light;--ff:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;--bg:#F6E7D6;--side:#EEDBC5;--card:#fff;--ink:#1C1A17;--muted:#5B5249;--line:#DCC8B2;--line2:#CDB79F;--blue:#174A85;--blue2:#123B6B;--blueS:#DCE8F6;--green:#256B43;--greenS:#D9EEE0;--amber:#C26410;--amberI:#7A3A04;--amberS:#FBE3C4;--r:14px;--ease:cubic-bezier(.25,1,.5,1);--z-sticky:10;--z-drawer:30;--z-toast:40;--z-tip:50}
 *{box-sizing:border-box;min-width:0}
@@ -157,9 +157,13 @@ a{color:var(--blue)}
 .prose p,.prose ul,.prose ol{margin:0 0 14px}
 .prose li{margin:4px 0}
 .prose ul,.prose ol{padding-left:24px}
-.fx{font-family:"Atkinson Hyperlegible",serif;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0 14px;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:17px;max-width:100%}
-.fx.big{font-size:20px;display:flex;width:fit-content}
-.fr{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;font-size:.92em;line-height:1.25}
+.fx{font-family:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin:8px 0 14px;display:block;width:fit-content;max-width:100%;overflow-x:auto;font-size:19px;line-height:1.9;white-space:nowrap;word-spacing:.08em}
+.fx i{font-style:italic;padding-right:.04em}
+.fx sub,.fx sup{font-size:.68em;line-height:0;position:relative;vertical-align:baseline}
+.fx sub{bottom:-.3em}.fx sup{top:-.55em}
+.fx .sep{display:inline-block;width:2.2em}
+.fx.big{font-size:22px}
+.fr{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;font-size:.9em;line-height:1.3;margin:0 .2em}
 .fr>span:last-child{border-top:1.5px solid var(--ink);padding-top:2px}
 .defs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:4px 0 16px}
 .defs>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
@@ -167,7 +171,8 @@ a{color:var(--blue)}
 .defs p{margin:6px 0 0!important;font-size:16px}
 .metricas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 16px}
 .metricas>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.metricas .fx{border:0;padding:6px 0;margin:4px 0}
+.metricas .fx{border:0;padding:6px 0;margin:4px 0;font-size:16px;white-space:normal;overflow:visible}
+.metricas .fx .fr{white-space:nowrap}
 .metricas p{margin:0!important;font-size:15.5px}
 .cm4{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:620px;margin:0 0 14px}
 .cm4>div{border-radius:10px;padding:10px 12px;font-size:15.5px}
@@ -780,9 +785,9 @@ TEMAS.push({
     {
       h: 'Regresión lineal',
       b: `<p>La {{regresion-lineal|regresión lineal}} modela la relación entre varias características y una variable objetivo continua. Se usa cuando quieres una respuesta cuantitativa, como precios, acciones o predicciones de marketing.</p>
-<div class="fx big">ŷ = θ<sub>1</sub>x<sub>1</sub> + θ<sub>2</sub>x<sub>2</sub> + ... + θ<sub>n</sub>x<sub>n</sub></div>
+<div class="fx big"><i>ŷ</i> = <i>θ</i><sub>1</sub><i>x</i><sub>1</sub> + <i>θ</i><sub>2</sub><i>x</i><sub>2</sub> + ⋯ + <i>θ</i><sub><i>n</i></sub><i>x</i><sub><i>n</i></sub></div>
 <p>ŷ es el valor a predecir, n la cantidad de atributos, x<sub>i</sub> el valor de cada atributo y θ<sub>j</sub> cada {{parametro}} del modelo. En forma {{vector|vectorizada}} se escribe así.</p>
-<div class="fx big">ŷ = h<sub>θ</sub>(x) = θ<sup>T</sup> · x</div>
+<div class="fx big"><i>ŷ</i> = <i>h</i><sub><i>θ</i></sub>(<b>x</b>) = <b>θ</b><sup>T</sup> · <b>x</b></div>
 <p>h<sub>θ</sub> es la función {{hipotesis|hipótesis}}, θ<sup>T</sup> es la {{traspuesta}} del vector de parámetros y θ<sup>T</sup>·x es el {{producto-punto|producto punto}}. Mueve la recta para que los cuadrados de error sean lo más pequeños posible.</p>`,
       sim: 'reglineal',
       ojo: 'La regresión lineal aparece dentro de la sección "Clasificación" del PDF, pero no clasifica. Predice un número continuo.',
@@ -792,7 +797,7 @@ TEMAS.push({
       h: 'Regresión logística',
       b: `<p>La {{regresion-logistica|regresión logística}} es un método estadístico para predecir clases binarias. Es {{dicotomico|dicotómica}} porque solo hay dos opciones. Es de los algoritmos más sencillos de ML.</p>
 <p>Calcula lo mismo que la regresión lineal y luego lo pasa por la función {{sigmoide}} σ, que tiene forma de S y aplasta cualquier número entre 0 y 1. El resultado se lee como la probabilidad de pertenecer a la clase positiva.</p>
-<div class="fx big">p̂ = h<sub>θ</sub>(x) = σ(θ<sup>T</sup> · x) &nbsp;&nbsp; σ(t) = <span class="fr"><span>1</span><span>1 + e<sup>−t</sup></span></span></div>
+<div class="fx big"><i>p̂</i> = <i>h</i><sub><i>θ</i></sub>(<b>x</b>) = <i>σ</i>(<b>θ</b><sup>T</sup> · <b>x</b>)<span class="sep"></span><i>σ</i>(<i>t</i>) = <span class="fr"><span>1</span><span>1 + <i>e</i><sup>−<i>t</i></sup></span></span></div>
 <p>Luego se decide con un {{umbral}} de 0.5. Si p̂ &lt; 0.5 la predicción es 0, y si p̂ ≥ 0.5 es 1.</p>`,
       sim: 'sigmoide',
       check: { q: 'Si σ(θᵀx) = 0.73, ¿qué predice la regresión logística?', o: ['Clase 0', 'Clase 1', 'El valor 0.73 como precio', 'No puede decidir'], a: 1, e: '0.73 ≥ 0.5, así que la predicción es 1 (clase positiva).' }
@@ -1180,7 +1185,7 @@ TEMAS.push({
       h: 'El autoencoder variacional (VAE)',
       b: `<p>El {{vae|VAE}} resuelve ese problema representando el espacio latente de forma continua, y así se puede interpolar de forma realista entre zonas.</p>
 <p>El truco es que el encoder no produce un punto, sino dos vectores del mismo tamaño, la {{media}} μ y la {{desviacion|desviación estándar}} σ. Juntos describen una {{distribucion-normal|distribución normal}}. Luego se elige un punto aleatorio de esa distribución.</p>
-<div class="fx big">z = μ + σ · ε &nbsp;&nbsp; con ε tomado de una normal</div>
+<div class="fx big"><i>z</i> = <i>μ</i> + <i>σ</i> · <i>ε</i><span class="sep"></span><span style="font-family:var(--ff);font-size:.8em">con <i>ε</i> tomado de una normal</span></div>
 <p>Como ε es aleatorio, todos los puntos cercanos a la ubicación latente deben poder decodificarse en algo parecido a la entrada. El espacio queda obligado a ser continuo y dos puntos cercanos decodifican imágenes muy similares. Vuelve a la simulación anterior y cambia al modo VAE, o muestrea aquí.</p>`,
       sim: 'reparam',
       ojo: 'A veces la fórmula aparece como z = μ + exp(log(σ²)) · ε. La forma habitual es z = μ + exp(½ log σ²) · ε, que es lo mismo que μ + σ · ε. Cualquiera de las formas con μ, σ y ε se entiende, pero la idea clave es que ε es aleatorio.',

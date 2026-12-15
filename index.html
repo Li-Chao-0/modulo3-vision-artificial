@@ -163,6 +163,11 @@ a{color:var(--blue)}
 .fx sub{bottom:-.3em}.fx sup{top:-.55em}
 .fx .sep{display:inline-block;width:2.2em}
 .fx.big{font-size:22px}
+.acts{list-style:none;padding:0;margin:6px 0 14px;display:grid;grid-template-columns:7.5em max-content 1fr;align-items:center;gap:8px 14px}
+.acts li{display:contents}
+.acts .fx{justify-self:start}
+.acts .fx{margin:0;font-size:17px;padding:6px 12px}
+@media (max-width:720px){.acts{grid-template-columns:1fr;gap:4px}.acts b{margin-top:10px}}
 .fr{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;font-size:.9em;line-height:1.3;margin:0 .2em}
 .fr>span:last-child{border-top:1.5px solid var(--ink);padding-top:2px}
 .defs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:4px 0 16px}
@@ -856,7 +861,14 @@ TEMAS.push({
     },
     {
       h: 'Funciones de activación',
-      b: `<p>La {{funcion-activacion|función de activación}} decide cuánto "se enciende" la neurona según su suma z. Las tres estándar son ReLU, tanh y sigmoide, y además está el escalón del perceptrón original.</p>`,
+      b: `<p>La {{funcion-activacion|función de activación}} decide cuánto "se enciende" la neurona según su suma z. Las tres estándar son ReLU, tanh y sigmoide, y además está el escalón del perceptrón original.</p>
+<ul class="acts">
+<li><b>{{escalon|Escalón}}</b><span class="fx">step(<i>z</i>) = 0 si <i>z</i> &lt; 0, y 1 si <i>z</i> ≥ 0</span>Solo apagado o encendido.</li>
+<li><b>{{sigmoide|Sigmoide}}</b><span class="fx"><i>σ</i>(<i>z</i>) = <span class="fr"><span>1</span><span>1 + <i>e</i><sup>−<i>z</i></sup></span></span></span>Forma de S, salida entre 0 y 1.</li>
+<li><b>{{tanh|Tanh}}</b><span class="fx">tanh(<i>z</i>)</span>Forma de S, salida entre −1 y 1.</li>
+<li><b>{{relu|ReLU}}</b><span class="fx">ReLU(<i>z</i>) = max(0, <i>z</i>)</span>Los negativos se vuelven 0 y los positivos pasan igual.</li>
+</ul>
+<p>Mueve z y cambia de función para ver cómo responde cada una.</p>`,
       sim: 'activaciones',
       check: { q: '¿Cuál es la fórmula de ReLU?', o: ['1 / (1 + e⁻ˣ)', 'tanh(x)', 'max(0, x)', 'x²'], a: 2, e: 'ReLU deja pasar los positivos tal cual y convierte los negativos en 0.' }
     },
